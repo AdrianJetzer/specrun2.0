@@ -1,0 +1,4 @@
+target/
+data/*.lock.db
+data/*.trace.db
+data/*.temp.db

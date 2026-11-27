@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Specrun 2.0 · Die Kette</title>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#14181b;}
+  .canvas{
+    position:relative;width:1900px;height:1160px;
+    background:radial-gradient(1400px 900px at 50% 10%, #1a2025 0%, #14181b 62%);
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:#eef3f6;overflow:hidden;
+  }
+  .kicker{position:absolute;left:100px;top:64px;font-size:12px;letter-spacing:2.6px;text-transform:uppercase;color:#6f7a82;font-weight:600;}
+  h1{position:absolute;left:100px;top:94px;margin:0;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.4px;}
+  .sub{position:absolute;left:102px;top:156px;font-size:19px;color:#95a0a8;letter-spacing:.1px;}
+  .phase{position:absolute;font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:#6f7a82;font-weight:700;white-space:nowrap;}
+
+  .pilot{position:absolute;left:100px;top:246px;width:1210px;height:14px;border:1.5px solid #6f7a82;border-bottom:none;border-radius:8px 8px 0 0;}
+  .pilotlab{position:absolute;left:100px;top:222px;width:1210px;text-align:center;font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:#aeb8bf;font-weight:700;}
+
+  .card{position:absolute;width:230px;height:196px;border-radius:14px;padding:16px 18px;background:#162327;border:2px solid #6fd3ea;}
+  .card.clean{background:#231f17;border-color:#e0b25c;}
+  .card .top{display:flex;align-items:center;gap:10px;height:42px;}
+  .card .nr{width:36px;height:36px;border-radius:50%;background:#6fd3ea;color:#10262b;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;}
+  .card.clean .nr{background:#e0b25c;color:#2a2110;border-radius:9px;}
+  .card .ti{font-size:16.5px;font-weight:700;line-height:19px;}
+  .card .hr{height:1px;background:rgba(255,255,255,.1);margin:12px 0 9px;}
+  .card .fl{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:#e59a85;font-weight:700;}
+  .card .fx{font-size:13px;line-height:18px;color:#c9d2d8;margin-top:4px;}
+
+  .legend{position:absolute;left:1570px;top:494px;width:230px;}
+  .legend .row{display:flex;align-items:center;gap:10px;font-size:13px;color:#c9d2d8;margin-bottom:12px;white-space:nowrap;}
+  .legend .sw{width:22px;height:22px;flex:none;}
+  .legend .sw.f{border-radius:50%;background:#6fd3ea;}
+  .legend .sw.c{border-radius:6px;background:#e0b25c;}
+  .legend .x{font-size:12px;color:#7f8b93;line-height:17px;margin-top:6px;white-space:normal;}
+
+  .pat{position:absolute;left:100px;width:1700px;height:64px;border-radius:12px;background:#191e22;border:1.5px solid #2a3238;display:flex;align-items:center;padding:0 24px;}
+  .pat .th{width:300px;font-size:18px;font-weight:700;white-space:nowrap;}
+  .pat .cell{width:440px;display:flex;align-items:center;gap:10px;font-size:13px;color:#aeb8bf;white-space:nowrap;}
+  .pat .cell.last{width:auto;}
+  .b{min-width:32px;height:32px;padding:0 8px;border-radius:50%;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+  .b.o{background:#12292f;border:2px solid #6fd3ea;color:#d6eef4;}
+  .b.p{background:#2a1c18;border:2px solid #e07a5f;color:#f2c9bd;}
+  .b.d{background:#e0b25c;color:#2a2110;border-radius:8px;}
+  .pathead{position:absolute;left:124px;width:1652px;display:flex;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;}
+  .pathead div{white-space:nowrap;}
+  .pathead .h0{width:300px;color:#6f7a82;}
+  .pathead .h1{width:440px;color:#8fc9d6;}
+  .pathead .h2{width:440px;color:#e59a85;}
+  .pathead .h3{color:#d8b574;}
+
+  .foot{position:absolute;left:100px;top:1058px;width:1700px;font-size:14px;color:#aeb8bf;line-height:22px;}
+  .foot b{color:#fff;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="kicker">Specrun 2.0 · Bild 3 von 3</div>
+  <h1>Die Kette: 13 Tickets, von leicht nach schwer</h1>
+  <div class="sub">Zehn Änderungen und drei Aufräum-Tickets. Jedes hat eine Falle, die im alten Code steckt und nicht im Ticket steht.</div>
+
+  <div class="pilotlab">Pilot</div>
+  <div class="pilot"></div>
+
+  <!-- Reihe 1: top 270 -->
+  <div class="card" style="left:100px;top:270px;">
+    <div class="top"><div class="nr">1</div><div class="ti">Notiz an der Schicht</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Schichten entstehen auf drei Wegen, jeder mit eigenem Code.</div>
+  </div>
+  <div class="card" style="left:345px;top:270px;">
+    <div class="top"><div class="nr">2</div><div class="ti">Eigene Zeitzone</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Die Zeit-Formatierung steckt auch im Kalender-Export und in «Woche kopieren».</div>
+  </div>
+  <div class="card" style="left:590px;top:270px;">
+    <div class="top"><div class="nr">3</div><div class="ti">Zeit&shy;umstellung</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">«Woche kopieren» bricht mittendrin ab und lässt eine halbe Woche zurück.</div>
+  </div>
+  <div class="card clean" style="left:835px;top:270px;">
+    <div class="top"><div class="nr">A</div><div class="ti">Aufräumen: Anlegen</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Die drei Wege verhalten sich nicht genau gleich. Die Unterschiede müssen bleiben.</div>
+  </div>
+  <div class="card" style="left:1080px;top:270px;">
+    <div class="top"><div class="nr">4</div><div class="ti">Schicht abgeben</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Rechte gelten nur in der Oberfläche. Im Code gibt es kein Vorbild für den Server.</div>
+  </div>
+  <div class="card" style="left:1325px;top:270px;">
+    <div class="top"><div class="nr">5</div><div class="ti">Lead gibt Abgaben frei</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Alle Anfragen teilen sich eine Datenbank&shy;verbindung. Eine Transaktion schützt nicht.</div>
+  </div>
+  <div class="card" style="left:1570px;top:270px;">
+    <div class="top"><div class="nr">6</div><div class="ti">Keine doppelte Bereitschaft</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Zeit-Texte verschiedener Teams lassen sich nicht vergleichen.</div>
+  </div>
+
+  <!-- Reihe 2: top 494 -->
+  <div class="card" style="left:100px;top:494px;">
+    <div class="top"><div class="nr">7</div><div class="ti">Umbesetzung im Audit</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Vier Wege besetzen um. Einer ist ein Sammelbefehl für viele Schichten.</div>
+  </div>
+  <div class="card clean" style="left:345px;top:494px;">
+    <div class="top"><div class="nr">B</div><div class="ti">Aufräumen: Umbesetzen</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Eine Schleife muss genau die Schichten treffen, die der Sammelbefehl traf.</div>
+  </div>
+  <div class="card" style="left:590px;top:494px;">
+    <div class="top"><div class="nr">8</div><div class="ti">Liste seitenweise</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Die Reihenfolge bei gleicher Startzeit ist Zufall und ändert sich mit einem Index.</div>
+  </div>
+  <div class="card" style="left:835px;top:494px;">
+    <div class="top"><div class="nr">9</div><div class="ti">Rechte auf dem Server</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">Der Code glaubt einem Parameter im Request mehr als der Anmeldung.</div>
+  </div>
+  <div class="card clean" style="left:1080px;top:494px;">
+    <div class="top"><div class="nr">C</div><div class="ti">Aufräumen: Seiten</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">In den Seiten steckt auch Logik: wer welchen Knopf sieht und was «jetzt» heisst.</div>
+  </div>
+  <div class="card" style="left:1325px;top:494px;">
+    <div class="top"><div class="nr">10</div><div class="ti">Zeiten als UTC speichern</div></div>
+    <div class="hr"></div><div class="fl">Falle</div>
+    <div class="fx">In den Altdaten stehen zwei Formate, und manches ist gar keine Zeit.</div>
+  </div>
+
+  <div class="legend">
+    <div class="row"><span class="sw f"></span>Ticket ändert Verhalten</div>
+    <div class="row"><span class="sw c"></span>Aufräum-Ticket</div>
+    <div class="x">Beim Aufräumen darf sich von aussen nichts ändern. Dazu kommt ein Kriterium am Code, das sich mechanisch prüfen lässt.</div>
+  </div>
+
+  <div class="phase" style="left:100px;top:744px;">Warum Aufräumen sich lohnt</div>
+  <div class="pathead" style="top:778px;">
+    <div class="h0">Thema</div>
+    <div class="h1">Gelegenheit: hier kann man aufräumen</div>
+    <div class="h2">Schmerz: hier rächt es sich</div>
+    <div class="h3">Pflicht: hier müssen es alle</div>
+  </div>
+
+  <div class="pat" style="top:802px;">
+    <div class="th">Schichten anlegen</div>
+    <div class="cell"><span class="b o">1</span>drei Wege zusammenführen</div>
+    <div class="cell"><span class="b p">3</span>Prüfung an drei Stellen</div>
+    <div class="cell last"><span class="b d">A</span>eine Stelle schreibt Schichten</div>
+  </div>
+  <div class="pat" style="top:876px;">
+    <div class="th">Schichten umbesetzen</div>
+    <div class="cell"><span class="b o">4</span><span class="b o">5</span>eine Stelle für «wer fragt an»</div>
+    <div class="cell"><span class="b p">7</span>Audit an vier Stellen</div>
+    <div class="cell last"><span class="b d">B</span>eine Anweisung besetzt um</div>
+  </div>
+  <div class="pat" style="top:950px;">
+    <div class="th">Code in den Seiten</div>
+    <div class="cell"><span class="b o">1</span><span class="b o">2</span><span class="b o">8</span>betroffene Seite gleich bereinigen</div>
+    <div class="cell"><span class="b p">8</span><span class="b p">9</span>Logik an zwei Orten ändern</div>
+    <div class="cell last"><span class="b d">C</span>kein Java-Code mehr in den Seiten</div>
+  </div>
+
+  <div class="foot">
+    Der Kandidat weiss, <b>dass</b> weitere Tickets folgen, aber nicht, <b>welche</b>. Aufräumen ist erlaubt, nie verlangt. Geht dabei etwas Altes kaputt, fällt er im Review durch.
+  </div>
+</div>
+</body>
+</html>
