@@ -93,6 +93,17 @@ h2 {
     gap: 16px;
 }
 
+.page-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.page-actions form {
+    margin: 0;
+}
+
 .button, button {
     display: inline-block;
     border: 1px solid var(--accent);
@@ -1224,4 +1235,137 @@ table.list th {
 
 .kind-mark.kind-secondary {
     border-top-color: #a1772e;
+}
+
+/* Copy-week dialog */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(16, 24, 32, 0.5);
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.modal {
+    width: min(520px, 100%);
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 24px 60px rgba(16, 24, 32, 0.28);
+}
+
+.modal h2 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+}
+
+.copy-people {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 14px 0;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfaf7;
+}
+
+.copy-person {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid transparent;
+    cursor: pointer;
+    flex-direction: row;
+    color: var(--ink);
+}
+
+.copy-person:hover {
+    border-color: var(--line);
+}
+
+.copy-person input {
+    width: 18px;
+    height: 18px;
+    min-width: 0;
+    accent-color: var(--accent);
+}
+
+.copy-person-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.copy-person small {
+    color: var(--muted);
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.button.secondary:hover {
+    background: #f3f1ec;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Dashboard: current user's team/time zone */
+.card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.card-title h2 {
+    margin: 0;
+}
+
+.zone-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: #0b4f4a;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.card.current-zone {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+    background: linear-gradient(180deg, #ffffff 0%, #f7fcfb 100%);
 }

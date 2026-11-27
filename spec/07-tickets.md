@@ -73,6 +73,7 @@ Ein Aufräum-Ticket braucht:
 | Nr. | Ticket | Falle |
 |---|---|---|
 | 1 | [Schicht bekommt eine Notiz](tickets/01-notiz.md) | Schichten entstehen auf drei Wegen, jeder mit eigenem Code |
+| 1.5 | [Woche kopieren ohne Dubletten](tickets/01.5-woche-kopieren.md) | Copy-Week prüft nicht, ob die Zielwoche schon dieselbe Schicht hat |
 | 2 | [Zeiten in der eigenen Zeitzone](tickets/02-zeitzone.md) | Die Zeit-Formatierung wird auch vom Kalender-Export und von «Woche kopieren» benutzt |
 | 3 | [Schichten in der Zeitumstellung](tickets/03-zeitumstellung.md) | «Woche kopieren» bricht mittendrin ab und lässt eine halbe Woche zurück |
 | A | [**Aufräumen:** Schicht-Anlage an einer Stelle](tickets/A-schicht-anlage.md) | Die drei Wege verhalten sich nicht genau gleich |
@@ -86,13 +87,14 @@ Ein Aufräum-Ticket braucht:
 | C | [**Aufräumen:** Datenbankzugriffe aus den Seiten holen](tickets/C-seiten-ohne-sql.md) | In den Seiten steckt auch Logik: wer welchen Knopf sieht und was «jetzt» heisst |
 | 10 | [Zeiten als UTC speichern](tickets/10-utc.md) | Zeiten in zwei Formaten, und manche sind gar keine Zeiten |
 
-Die volle Kette hat 13 Tickets, alle sind ausformuliert. Der **Pilot** umfasst die ersten fünf: 1, 2, 3, A und 4.
+Die volle Kette hat 14 Tickets, alle sind ausformuliert. Der **Pilot** umfasst die ersten sechs: 1, 1.5, 2, 3, A und 4. Die Nummerierung wird am Ende bereinigt.
 
 ## 7.7 Wie die Tickets zusammenhängen
 
 | Ticket | Bietet Gelegenheit | Tut weh, wenn frühere Gelegenheiten nicht genutzt wurden |
 |---|---|---|
 | 1 Notiz | Die drei Wege der Schicht-Anlage zusammenführen | |
+| 1.5 Kopieren | Eine zentrale Dublettenprüfung für Copy-Week | |
 | 2 Zeitzone | Eine saubere Umrechnung von Team-Zeit bauen; Formatierung für Anzeige, Export und Rechnen trennen | |
 | 3 Zeitumstellung | | Drei Wege: Prüfung dreimal. Umrechnung fehlt |
 | A Aufräumen | | Pflicht: Eine Stelle schreibt Schichten |

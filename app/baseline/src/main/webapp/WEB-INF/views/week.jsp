@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · Woche</title>
-    <link rel="stylesheet" href="${ctx}/css/style.css?v=2">
+    <link rel="stylesheet" href="${ctx}/css/style.css?v=3">
 </head>
 <body>
 <header class="topbar">
@@ -36,9 +36,21 @@
                 </c:choose>
             </p>
         </div>
-        <c:if test="${canCreate}">
-            <a class="button" data-test="btn-new" href="${ctx}/shifts/new">Neue Schicht</a>
-        </c:if>
+        <div class="page-actions">
+            <c:if test="${selectedTeam == 'all'}">
+                <span class="muted small">Zum Kopieren Team wählen.</span>
+            </c:if>
+            <c:if test="${selectedTeam != 'all' && empty copyPeople}">
+                <span class="muted small">Keine Schichten zum Kopieren.</span>
+            </c:if>
+            <c:if test="${canCopyWeek}">
+                <button type="button" class="button" data-test="btn-copy-week"
+                        onclick="openCopyDialog()">Woche kopieren</button>
+            </c:if>
+            <c:if test="${canCreate}">
+                <a class="button" data-test="btn-new" href="${ctx}/shifts/new">Neue Schicht</a>
+            </c:if>
+        </div>
     </div>
 
     <div class="day-controls">
@@ -112,6 +124,69 @@
         <span class="legend-item"><span class="legend-swatch secondary"></span>secondary</span>
         <span class="muted">Linker Rand = Team · Hintergrund = Art · Klick auf einen Tag zeigt die Zeitachse.</span>
     </div>
+
+    <c:if test="${canCopyWeek}">
+        <div class="modal-backdrop" id="copy-dialog" hidden
+             onclick="if (event.target === this) closeCopyDialog();">
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="copy-title">
+                <h2 id="copy-title">Woche kopieren</h2>
+                <p class="muted">
+                    Team <strong><c:out value="${copyTeamName}"/></strong><br>
+                    Quelle <strong><c:out value="${copySourceLabel}"/></strong>
+                    → Ziel <strong><c:out value="${copyTargetLabel}"/></strong>
+                </p>
+                <form method="post" action="${ctx}/shifts/copy-week" id="copy-form">
+                    <input type="hidden" name="selection" value="1">
+                    <input type="hidden" name="team" value="${selectedTeam}">
+                    <input type="hidden" name="from_week" value="<c:out value="${week}"/>">
+                    <div class="copy-people">
+                        <c:forEach items="${copyPeople}" var="p">
+                            <label class="copy-person">
+                                <input type="checkbox" name="assignee" value="${p.id}" checked
+                                       onchange="updateCopyConfirm()">
+                                <span class="copy-person-name"><c:out value="${p.name}"/></span>
+                                <small><c:out value="${p.count}"/> Schichten</small>
+                            </label>
+                        </c:forEach>
+                    </div>
+                    <p class="muted small" id="copy-selected"></p>
+                    <div class="modal-actions">
+                        <button type="button" class="button secondary" data-test="copy-cancel"
+                                onclick="closeCopyDialog()">Abbrechen</button>
+                        <button type="submit" class="button" data-test="copy-confirm"
+                                id="copy-confirm">Auf nächste Woche kopieren</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script>
+            function openCopyDialog() {
+                document.getElementById('copy-dialog').hidden = false;
+                updateCopyConfirm();
+            }
+            function closeCopyDialog() {
+                document.getElementById('copy-dialog').hidden = true;
+            }
+            function updateCopyConfirm() {
+                var boxes = document.querySelectorAll('#copy-form input[name="assignee"]');
+                var checked = document.querySelectorAll('#copy-form input[name="assignee"]:checked');
+                var button = document.getElementById('copy-confirm');
+                if (button) {
+                    button.disabled = checked.length === 0;
+                }
+                var summary = document.getElementById('copy-selected');
+                if (summary) {
+                    summary.textContent = checked.length + ' von ' + boxes.length + ' Personen ausgewählt';
+                }
+            }
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeCopyDialog();
+                }
+            });
+            document.addEventListener('DOMContentLoaded', updateCopyConfirm);
+        </script>
+    </c:if>
 </main>
 </body>
 </html>

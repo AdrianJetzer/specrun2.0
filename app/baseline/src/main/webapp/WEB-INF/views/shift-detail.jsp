@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · Schicht <c:out value="${shift.id}"/></title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=2">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=3">
 </head>
 <body>
 <header class="topbar">

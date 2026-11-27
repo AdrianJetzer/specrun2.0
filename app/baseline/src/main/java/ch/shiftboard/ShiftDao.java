@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public final class ShiftDao {
     private static final String SELECT =
@@ -113,6 +114,11 @@ public final class ShiftDao {
     }
 
     public static int copyWeek(String teamKey, LocalDate weekStart) throws SQLException {
+        return copyWeek(teamKey, weekStart, null);
+    }
+
+    public static int copyWeek(String teamKey, LocalDate weekStart, Set<Long> assignees)
+            throws SQLException {
         LocalDate monday = weekStart.with(DayOfWeek.MONDAY);
         String from = monday.toString();
         String to = monday.plusDays(6).toString();
@@ -121,6 +127,10 @@ public final class ShiftDao {
         String insert = "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, kind, status) "
                 + "VALUES(?,?,?,?,?,?)";
         for (Shift shift : source) {
+            if (assignees != null
+                    && (shift.assigneeId == null || !assignees.contains(shift.assigneeId))) {
+                continue;
+            }
             String newStart = TimeUtil.addDays(shift.start, 7);
             String newEnd = TimeUtil.addDays(shift.end, 7);
             try (PreparedStatement ps = Db.connection().prepareStatement(insert)) {

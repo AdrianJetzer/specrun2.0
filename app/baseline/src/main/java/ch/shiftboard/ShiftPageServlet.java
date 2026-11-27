@@ -13,10 +13,12 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 public class ShiftPageServlet extends HttpServlet {
     @Override
@@ -282,6 +284,8 @@ public class ShiftPageServlet extends HttpServlet {
         for (int i = 0; i < 7; i++) {
             perDay.add(new ArrayList<WeekLayout.Bar>());
         }
+        List<Shift> copySource = null;
+        String copyTeamName = null;
         for (Team team : TeamDao.all()) {
             if (!"all".equals(selected) && !team.key.equals(selected)) {
                 continue;
@@ -294,10 +298,36 @@ public class ShiftPageServlet extends HttpServlet {
                     shift.assigneeName = assignee == null ? null : assignee.name;
                 }
             }
+            if (team.key.equals(selected)) {
+                copySource = shifts;
+                copyTeamName = team.name;
+            }
             List<WeekLayout.Day> days = WeekLayout.build(monday, shifts, me, displayZone);
             for (int i = 0; i < 7; i++) {
                 perDay.get(i).addAll(days.get(i).getBars());
             }
+        }
+
+        List<Map<String, Object>> copyPeople = new ArrayList<Map<String, Object>>();
+        if (copySource != null) {
+            Map<Long, Map<String, Object>> byAssignee = new LinkedHashMap<Long, Map<String, Object>>();
+            for (Shift shift : copySource) {
+                if (shift.assigneeId == null) {
+                    continue;
+                }
+                Map<String, Object> person = byAssignee.get(shift.assigneeId);
+                if (person == null) {
+                    person = new LinkedHashMap<String, Object>();
+                    person.put("id", shift.assigneeId);
+                    person.put("name", shift.assigneeName == null ? "—" : shift.assigneeName);
+                    person.put("count", 0);
+                    byAssignee.put(shift.assigneeId, person);
+                }
+                person.put("count", ((Integer) person.get("count")) + 1);
+            }
+            copyPeople.addAll(byAssignee.values());
+            copyPeople.sort((a, b) -> String.valueOf(a.get("name"))
+                    .compareToIgnoreCase(String.valueOf(b.get("name"))));
         }
 
         DateTimeFormatter weekday = DateTimeFormatter.ofPattern("EEE", Locale.GERMAN);
@@ -334,6 +364,14 @@ public class ShiftPageServlet extends HttpServlet {
         req.setAttribute("nextWeek", monday.plusWeeks(1).toString());
         req.setAttribute("teams", TeamDao.all());
         req.setAttribute("canCreate", Role.canCreate(me));
+        req.setAttribute("canCopyWeek", copySource != null && !copyPeople.isEmpty()
+                && Role.canCopyWeek(me, selected));
+        req.setAttribute("copyPeople", copyPeople);
+        req.setAttribute("copyTeamName", copyTeamName);
+        req.setAttribute("copySourceLabel", monday.format(dayNumber) + "–"
+                + monday.plusDays(6).format(dayNumber));
+        req.setAttribute("copyTargetLabel", monday.plusWeeks(1).format(dayNumber) + "–"
+                + monday.plusWeeks(1).plusDays(6).format(dayNumber));
         req.setAttribute("me", me);
         req.getRequestDispatcher("/WEB-INF/views/week.jsp").forward(req, resp);
     }
@@ -434,14 +472,34 @@ public class ShiftPageServlet extends HttpServlet {
             resp.sendError(422);
             return;
         }
+        Set<Long> assignees = null;
+        if ("1".equals(req.getParameter("selection"))) {
+            assignees = new HashSet<Long>();
+            String[] values = req.getParameterValues("assignee");
+            if (values != null) {
+                for (String value : values) {
+                    try {
+                        assignees.add(Long.parseLong(value));
+                    } catch (NumberFormatException ignored) {
+                        // Ignore malformed selections; the set stays valid.
+                    }
+                }
+            }
+            if (assignees.isEmpty()) {
+                resp.sendError(422);
+                return;
+            }
+        }
+        LocalDate target;
         try {
             LocalDate date = LocalDate.parse(fromWeek);
-            ShiftDao.copyWeek(team, date);
+            ShiftDao.copyWeek(team, date, assignees);
+            target = date.with(DayOfWeek.MONDAY).plusWeeks(1);
         } catch (DateTimeParseException e) {
             resp.sendError(422);
             return;
         }
-        resp.sendRedirect(req.getContextPath() + "/shifts?team=" + team + "&week=" + fromWeek);
+        resp.sendRedirect(req.getContextPath() + "/shifts?team=" + team + "&week=" + target);
     }
 
     private Map<String, Object> readForm(HttpServletRequest req) {

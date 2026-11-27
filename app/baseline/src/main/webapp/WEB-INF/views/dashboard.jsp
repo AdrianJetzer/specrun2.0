@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · Dashboard</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=2">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=3">
 </head>
 <body>
 <header class="topbar">
@@ -27,8 +27,13 @@
     <h1>Jetzt im Dienst</h1>
     <div class="team-grid">
         <c:forEach items="${teams}" var="entry">
-            <section class="card">
-                <h2><c:out value="${entry.team.name}"/></h2>
+            <section class="card ${entry.team.key == me.teamKey ? 'current-zone' : ''}">
+                <div class="card-title">
+                    <h2><c:out value="${entry.team.name}"/></h2>
+                    <c:if test="${entry.team.key == me.teamKey}">
+                        <span class="zone-badge" data-test="current-zone">Deine Zone</span>
+                    </c:if>
+                </div>
                 <p class="muted">Team-Zeit: <c:out value="${entry.now}"/></p>
                 <c:choose>
                     <c:when test="${empty entry.onDuty}">

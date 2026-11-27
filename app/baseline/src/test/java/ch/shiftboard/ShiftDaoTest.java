@@ -6,8 +6,12 @@ import org.junit.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -42,5 +46,28 @@ public class ShiftDaoTest {
         assertEquals("planned", created.status);
         Shift confirmed = ShiftDao.confirm(created.id);
         assertEquals("confirmed", confirmed.status);
+    }
+
+    @Test
+    public void copiesOnlySelectedAssignees() throws Exception {
+        ShiftDao.create(1, 3L, "business", "2026-05-04 23:00", "2026-05-04 23:30");
+        ShiftDao.create(1, 4L, "business", "2026-05-05 23:00", "2026-05-05 23:30");
+
+        Set<Long> selected = new HashSet<Long>();
+        selected.add(3L);
+        ShiftDao.copyWeek("zurich", LocalDate.of(2026, 5, 4), selected);
+
+        boolean foundSelected = false;
+        boolean foundOther = false;
+        for (Shift shift : ShiftDao.list("zurich", "2026-05-11", "2026-05-18")) {
+            if ("2026-05-11 23:00".equals(shift.start) && Long.valueOf(3L).equals(shift.assigneeId)) {
+                foundSelected = true;
+            }
+            if ("2026-05-12 23:00".equals(shift.start) && Long.valueOf(4L).equals(shift.assigneeId)) {
+                foundOther = true;
+            }
+        }
+        assertTrue(foundSelected);
+        assertFalse(foundOther);
     }
 }

@@ -53,7 +53,7 @@ Wer fünf Minuten hat, liest `01-idee.md`. Wer ein Ticket schreiben will, liest 
 
 ![Stufen und Prüfung](bilder/02-stufen-und-pruefung.png)
 
-**3. Die Kette:** die 13 Tickets und warum Aufräumen sich lohnt.
+**3. Die Kette:** die Tickets und warum Aufräumen sich lohnt. (Das Bild zeigt den Stand vor Ticket 1.5; die Endnummerierung folgt.)
 
 ![Die Kette](bilder/03-die-kette.png)
 
@@ -65,8 +65,8 @@ Wer fünf Minuten hat, liest `01-idee.md`. Wer ein Ticket schreiben will, liest 
 |---|---|
 | Konzept, Lauf, Prüfung, Ergebnis | festgelegt |
 | Shiftboard: Baseline (Funktionen, API, Testdaten) | festgelegt, soweit die Tickets es brauchen |
-| Alle 13 Tickets (1 bis 10, A, B, C) | ausformuliert; interne Unterlagen sind nicht Teil dieser Veröffentlichung |
-| Pilot | die ersten fünf Tickets: 1, 2, 3, A, 4 |
+| Alle 14 Tickets (1, 1.5, 2–10, A, B, C) | ausformuliert; interne Unterlagen sind nicht Teil dieser Veröffentlichung |
+| Pilot | die ersten sechs Tickets: 1, 1.5, 2, 3, A, 4 |
 | Die 17 Fragen | alle entschieden am 2026-11-27, siehe `09-offen-und-roadmap.md` |
 | Budgets, Zahl der Läufe, Rolle der Kandidaten-Spec | entschieden am 2026-11-27, siehe `09-offen-und-roadmap.md` |
 | Code von App, Judge und Runner | existiert noch nicht |

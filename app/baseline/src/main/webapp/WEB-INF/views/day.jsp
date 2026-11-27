@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · <c:out value="${dateLabel}"/></title>
-    <link rel="stylesheet" href="${ctx}/css/style.css?v=2">
+    <link rel="stylesheet" href="${ctx}/css/style.css?v=3">
 </head>
 <body>
 <header class="topbar">
