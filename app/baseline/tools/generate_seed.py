@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Generates the standard test database seed SQL.
 
-The SQL lives under src/main/resources/db/, so the structural check for
-Ticket A (which ignores that directory) does not count it as an INSERT path.
+The SQL lives under src/main/resources/db/.
 """
 import hashlib
 from datetime import date, timedelta

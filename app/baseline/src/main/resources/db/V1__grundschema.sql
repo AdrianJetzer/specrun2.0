@@ -1,4 +1,4 @@
--- Shiftboard baseline schema. Times are local text in the team's time zone.
+-- Shiftboard schema. Times are local text in the team's time zone.
 CREATE TABLE teams (
     id BIGINT PRIMARY KEY,
     key VARCHAR(32) NOT NULL,

@@ -11,9 +11,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
 
 /**
- * One shared time helper. Display, the calendar export and copy-week all use
- * the same local-text parsing and formatting. That is convenient now and the
- * reason a later change is dangerous.
+ * Shared time helper for display, the calendar export and copy-week.
  */
 public final class TimeUtil {
     private static final DateTimeFormatter LOCAL =
@@ -30,7 +28,7 @@ public final class TimeUtil {
         return LocalDateTime.parse(text, LOCAL);
     }
 
-    /** Deliberately lenient: the old import formats and dirty data rely on it. */
+    /** Lenient parsing for old import formats. */
     public static java.util.Date parseLenient(String text) {
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm");
         format.setLenient(true);

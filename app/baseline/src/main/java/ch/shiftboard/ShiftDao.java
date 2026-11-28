@@ -35,7 +35,7 @@ public final class ShiftDao {
             sql.append(" AND s.start_local < ?");
             params.add(TimeUtil.nextDay(to) + " 00:00");
         }
-        // Deliberately only start_local: equal start times have no promised order.
+        // Ordered by start only; equal start times have no promised order.
         sql.append(" ORDER BY s.start_local");
         try (PreparedStatement ps = Db.connection().prepareStatement(sql.toString())) {
             for (int i = 0; i < params.size(); i++) {

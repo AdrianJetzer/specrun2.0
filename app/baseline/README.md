@@ -1,7 +1,6 @@
 # Shiftboard
 
-Bereitschaftsplaner für drei Teams in drei Zeitzonen. Diese Anwendung ist die
-Grundlage für die Specrun-2.0-Tickets.
+Bereitschaftsplaner für drei Teams in drei Zeitzonen.
 
 ## Voraussetzungen
 
@@ -52,5 +51,4 @@ Alle Testpersonen haben das Passwort `shiftboard`.
 ## Testdaten
 
 Die Standarddaten enthalten drei Teams, neun Personen und rund zweihundert
-Schichten von Februar bis April 2026. Die Schichten 17, 19, 21, 28, 31, 40 und
-41 sind die in den Tickets genannten Beispiele.
+Schichten von Februar bis April 2026.

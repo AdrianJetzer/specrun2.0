@@ -12,9 +12,8 @@ import java.sql.Statement;
 import java.util.logging.Logger;
 
 /**
- * Seeds the standard test database once, from a data script under
- * src/main/resources/db/. Structural searches for Ticket A ignore that
- * directory, which keeps the data from counting as another INSERT path.
+ * Seeds the standard test database once from the SQL script under
+ * src/main/resources/db/.
  */
 public final class SeedData {
     private static final Logger LOG = Logger.getLogger(SeedData.class.getName());

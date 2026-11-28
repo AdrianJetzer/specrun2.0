@@ -14,7 +14,7 @@ public final class SessionAuth {
     public static void login(HttpServletRequest req, User user) {
         HttpSession session = req.getSession(true);
         session.setAttribute(USER_ID, user.id);
-        LegacyUserHolder.set(user);
+        CurrentUserHolder.set(user);
     }
 
     public static void logout(HttpServletRequest req) {
@@ -22,7 +22,7 @@ public final class SessionAuth {
         if (session != null) {
             session.invalidate();
         }
-        LegacyUserHolder.clear();
+        CurrentUserHolder.clear();
     }
 
     public static Long userId(HttpServletRequest req) {
@@ -58,11 +58,9 @@ public final class SessionAuth {
     }
 
     /**
-     * The old helper: it believes a "user" request parameter more than the
-     * session. Only used for log lines in the baseline, but it is the wrong
-     * thing to base permissions on.
+     * Returns a user derived from the request.
      */
-    public static User legacyCurrent(HttpServletRequest req) throws java.sql.SQLException {
+    public static User userFromRequest(HttpServletRequest req) throws java.sql.SQLException {
         String parameter = req.getParameter("user");
         if (parameter != null && !parameter.trim().isEmpty()) {
             try {
@@ -74,7 +72,7 @@ public final class SessionAuth {
                 // fall through to the static holder
             }
         }
-        User holder = LegacyUserHolder.get();
+        User holder = CurrentUserHolder.get();
         return holder != null ? holder : currentUser(req);
     }
 }

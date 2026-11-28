@@ -1,6 +1,6 @@
 # 7. Die Tickets
 
-Dieser Abschnitt beschreibt, wie Tickets gebaut sind und wie sie zusammenhängen. Die Tickets selbst liegen in `tickets/`.
+Dieser Abschnitt beschreibt, wie Tickets gebaut sind und wie sie zusammenhängen. Die Tickets selbst liegen in `tickets/`, die Unterlagen der Autoren in `tickets-intern/`.
 
 ## 7.1 Regeln für ein Ticket
 
@@ -59,7 +59,7 @@ Ein Aufräum-Ticket braucht:
 4. **Bleibt gleich**, wo es nicht selbstverständlich ist.
 5. **Nicht verlangt.**
 
-**Der Teil für die Autoren** (nicht Teil dieser Veröffentlichung):
+**Der Teil für die Autoren** (`tickets-intern/`):
 
 1. **Falle in einem Satz.**
 2. **Altlast in der Baseline:** was im Code stecken muss, damit die Falle wirkt.

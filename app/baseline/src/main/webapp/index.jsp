@@ -7,6 +7,6 @@
 </head>
 <body>
 <h1>Shiftboard</h1>
-<p>Die Baseline läuft.</p>
+<p>Willkommen bei Shiftboard.</p>
 </body>
 </html>

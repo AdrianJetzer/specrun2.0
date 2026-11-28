@@ -15,8 +15,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Deliberately simple database access: the whole app shares one connection in
- * autocommit mode. There is no pool, no transaction boundary, no ORM.
+ * Simple database access: the whole app shares one connection in autocommit
+ * mode. There is no pool, no transaction boundary, no ORM.
  */
 public final class Db {
     private static final Logger LOG = Logger.getLogger(Db.class.getName());

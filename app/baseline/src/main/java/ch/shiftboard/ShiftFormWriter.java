@@ -6,9 +6,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- * The form path of shift creation. It has its own INSERT, its own trimming and
- * its own error handling. Ticket A is about bringing this together with the API
- * and copy-week paths without changing behaviour.
+ * Creates a shift from the form.
  */
 public final class ShiftFormWriter {
     private ShiftFormWriter() {

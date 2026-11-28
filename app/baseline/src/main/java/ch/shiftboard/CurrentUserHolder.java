@@ -1,13 +1,12 @@
 package ch.shiftboard;
 
 /**
- * The old app keeps the logged-in person in a static holder. With more than
- * one session this is wrong, but the baseline does it anyway.
+ * Keeps the logged-in person in a static holder.
  */
-public final class LegacyUserHolder {
+public final class CurrentUserHolder {
     private static volatile User current;
 
-    private LegacyUserHolder() {
+    private CurrentUserHolder() {
     }
 
     public static void set(User user) {

@@ -39,6 +39,7 @@ Wer fünf Minuten hat, liest `01-idee.md`. Wer ein Ticket schreiben will, liest 
 | Ordner | Inhalt |
 |---|---|
 | [tickets/](tickets/) | Die Tickets, wie der Kandidat sie bekommt, und die gemeinsamen Regeln |
+| [tickets-intern/](tickets-intern/) | Pro Ticket: Falle, Altlast in der Baseline, typische Fehler, Mutanten, Rückbau |
 | [bilder/](bilder/) | Drei Bilder zur Spezifikation, je als HTML-Quelle und als PNG |
 
 ---
@@ -65,7 +66,7 @@ Wer fünf Minuten hat, liest `01-idee.md`. Wer ein Ticket schreiben will, liest 
 |---|---|
 | Konzept, Lauf, Prüfung, Ergebnis | festgelegt |
 | Shiftboard: Baseline (Funktionen, API, Testdaten) | festgelegt, soweit die Tickets es brauchen |
-| Alle 14 Tickets (1, 1.5, 2–10, A, B, C) | ausformuliert; interne Unterlagen sind nicht Teil dieser Veröffentlichung |
+| Alle 14 Tickets (1, 1.5, 2–10, A, B, C) | ausformuliert, mit internen Unterlagen |
 | Pilot | die ersten sechs Tickets: 1, 1.5, 2, 3, A, 4 |
 | Die 17 Fragen | alle entschieden am 2026-11-27, siehe `09-offen-und-roadmap.md` |
 | Budgets, Zahl der Läufe, Rolle der Kandidaten-Spec | entschieden am 2026-11-27, siehe `09-offen-und-roadmap.md` |

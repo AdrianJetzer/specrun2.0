@@ -515,7 +515,6 @@ public class ShiftPageServlet extends HttpServlet {
         if (end == null || end.trim().isEmpty()) {
             end = TimeUtil.combine(req.getParameter("end_date"), req.getParameter("end_time"));
         }
-        // The form trims; the API does not. That difference is old behaviour.
         form.put("team", team == null ? "" : team.trim());
         Long assigneeId = null;
         try {

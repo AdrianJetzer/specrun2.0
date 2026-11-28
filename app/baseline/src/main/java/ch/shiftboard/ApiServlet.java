@@ -204,11 +204,8 @@ public class ApiServlet extends HttpServlet {
             throws IOException, SQLException {
         ShiftInput input = readShiftInput(req);
         Shift shift = ShiftDao.create(input.teamId, input.assigneeId, input.kind, input.start, input.end);
-        // The old code logs the person from the legacy helper. That helper
-        // prefers a request parameter over the session; it must not be used
-        // for permissions.
-        User legacy = SessionAuth.legacyCurrent(req);
-        LOG.info("shift " + shift.id + " created for " + (legacy == null ? "?" : legacy.email));
+        User logged = SessionAuth.userFromRequest(req);
+        LOG.info("shift " + shift.id + " created for " + (logged == null ? "?" : logged.email));
         Json.write(resp, 201, shiftJson(shift));
     }
 
