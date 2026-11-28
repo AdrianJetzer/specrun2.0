@@ -94,7 +94,7 @@
                 <p class="muted"><c:out value="${totalShifts}"/> Schichten in <c:out value="${teamRows.size()}"/> Teams</p>
                 <p class="muted small drag-hint">
                     Ziehen = verschieben, auch angeschnittene Schichten ·
-                    <span class="kbd">[</span> / <span class="kbd">]</span> = echte Kanten ändern
+                    an den Klammern <span class="kbd">[</span> / <span class="kbd">]</span> ziehen = Start/Ende ändern
                 </p>
             </div>
             <div class="legend">
