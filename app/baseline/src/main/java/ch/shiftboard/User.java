@@ -10,6 +10,8 @@ public class User {
     public String teamName;
     public String role;
     public boolean active;
+    public int upcoming;
+    public Long leadId;
 
     public long getId() {
         return id;
@@ -37,6 +39,14 @@ public class User {
 
     public boolean isActive() {
         return active;
+    }
+
+    public int getUpcoming() {
+        return upcoming;
+    }
+
+    public Long getLeadId() {
+        return leadId;
     }
 
     public boolean isAdmin() {

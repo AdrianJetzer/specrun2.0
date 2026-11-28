@@ -131,6 +131,10 @@ public class ShiftPageServlet extends HttpServlet {
             monday = AppClock.nowInTeam(me.teamKey).toLocalDate().with(DayOfWeek.MONDAY).toString();
         }
         req.setAttribute("teams", TeamDao.all());
+        req.setAttribute("users", UserDao.all());
+        req.setAttribute("dialogTeams", TeamDao.all());
+        req.setAttribute("dialogDate", monday);
+        req.setAttribute("dialogTeam", team == null ? me.teamKey : team);
         req.setAttribute("shifts", shifts);
         req.setAttribute("selectedTeam", team == null ? "" : team);
         req.setAttribute("selectedWeek", week == null ? "" : week);
@@ -239,6 +243,10 @@ public class ShiftPageServlet extends HttpServlet {
         req.setAttribute("zoneMode", zoneMode);
         req.setAttribute("displayZone", displayZone == null ? "Team-Zeit" : displayZone.getId());
         req.setAttribute("teams", TeamDao.all());
+        req.setAttribute("users", UserDao.all());
+        req.setAttribute("dialogTeams", TeamDao.all());
+        req.setAttribute("dialogDate", date.toString());
+        req.setAttribute("dialogTeam", "all".equals(selectedTeam) ? me.teamKey : selectedTeam);
         req.setAttribute("canCreate", Role.canCreate(me));
         req.setAttribute("me", me);
         req.getRequestDispatcher("/WEB-INF/views/day.jsp").forward(req, resp);
@@ -363,6 +371,10 @@ public class ShiftPageServlet extends HttpServlet {
         req.setAttribute("prevWeek", monday.minusWeeks(1).toString());
         req.setAttribute("nextWeek", monday.plusWeeks(1).toString());
         req.setAttribute("teams", TeamDao.all());
+        req.setAttribute("users", UserDao.all());
+        req.setAttribute("dialogTeams", TeamDao.all());
+        req.setAttribute("dialogDate", monday.toString());
+        req.setAttribute("dialogTeam", "all".equals(selected) ? me.teamKey : selected);
         req.setAttribute("canCreate", Role.canCreate(me));
         req.setAttribute("canCopyWeek", copySource != null && !copyPeople.isEmpty()
                 && Role.canCopyWeek(me, selected));

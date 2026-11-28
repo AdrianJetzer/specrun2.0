@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · Anmeldung</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=3">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=6">
 </head>
 <body class="login-page">
 <main class="login-box">

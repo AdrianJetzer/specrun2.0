@@ -48,6 +48,21 @@ public class ShiftDaoTest {
     }
 
     @Test
+    public void requiresATargetBeforeDeactivatingSomeoneWithUpcomingShifts() throws Exception {
+        ShiftDao.create(1, 3L, "2030-01-07 08:00", "2030-01-07 17:00");
+        assertTrue(ShiftDao.countUpcoming(3) > 0);
+
+        assertEquals(-2, ShiftDao.deactivate(3, null));
+        assertTrue(UserDao.byId(3).active);
+
+        int moved = ShiftDao.deactivate(3, 2L);
+        assertTrue(moved > 0);
+        assertFalse(UserDao.byId(3).active);
+        assertEquals(0, ShiftDao.countUpcoming(3));
+        UserDao.setActive(3, true);
+    }
+
+    @Test
     public void copiesOnlySelectedAssignees() throws Exception {
         ShiftDao.create(1, 3L, "2026-05-04 23:00", "2026-05-04 23:30");
         ShiftDao.create(1, 4L, "2026-05-05 23:00", "2026-05-05 23:30");

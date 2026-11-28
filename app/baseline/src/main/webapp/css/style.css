@@ -1378,3 +1378,134 @@ button:disabled {
     box-shadow: 0 0 0 1px var(--accent), var(--shadow);
     background: linear-gradient(180deg, #ffffff 0%, #f7fcfb 100%);
 }
+
+/* Dashboard: compact week overview */
+.dashboard-week {
+    margin-top: 26px;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.section-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.dash-week-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.dash-week {
+    width: 100%;
+    min-width: 920px;
+    border-collapse: collapse;
+}
+
+.dash-week th,
+.dash-week td {
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    padding: 8px;
+    vertical-align: top;
+}
+
+.dash-week th:last-child,
+.dash-week td:last-child {
+    border-right: 0;
+}
+
+.dash-week tbody tr:last-child th,
+.dash-week tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.dash-week thead th {
+    background: #fbfaf7;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.dash-week thead th a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.dash-week thead th a:hover {
+    color: var(--ink);
+}
+
+.dash-week thead th.is-today {
+    background: #e8f2ee;
+    color: #1f5a3d;
+}
+
+.dash-week tbody th {
+    text-align: left;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    background: #fbfaf7;
+}
+
+.dash-week .team-dot {
+    margin-right: 4px;
+}
+
+.dash-shift {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 0 0 5px;
+    padding: 4px 6px;
+    border-left: 3px solid var(--line);
+    border-radius: 5px;
+    background: #f7f7f4;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.7rem;
+    line-height: 1.2;
+}
+
+.dash-shift:last-child {
+    margin-bottom: 0;
+}
+
+.dash-shift:hover {
+    background: #eef2ef;
+}
+
+.dash-shift.team-zurich {
+    border-left-color: #2f7770;
+}
+
+.dash-shift.team-singapore {
+    border-left-color: #b05a3c;
+}
+
+.dash-shift.team-denver {
+    border-left-color: #6d5fa8;
+}
+
+.dash-shift-time {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.dash-shift-person {
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

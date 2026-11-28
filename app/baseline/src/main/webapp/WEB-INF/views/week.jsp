@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · Woche</title>
-    <link rel="stylesheet" href="${ctx}/css/style.css?v=3">
+    <link rel="stylesheet" href="${ctx}/css/style.css?v=6">
 </head>
 <body>
 <header class="topbar">
@@ -48,7 +48,7 @@
                         onclick="openCopyDialog()">Woche kopieren</button>
             </c:if>
             <c:if test="${canCreate}">
-                <a class="button" data-test="btn-new" href="${ctx}/shifts/new">Neue Schicht</a>
+                <button type="button" class="button" data-test="btn-new" onclick="openShiftDialog()">Neue Schicht</button>
             </c:if>
         </div>
     </div>
@@ -185,5 +185,6 @@
         </script>
     </c:if>
 </main>
+<jsp:include page="/WEB-INF/views/shift-dialog.jsp"/>
 </body>
 </html>

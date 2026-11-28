@@ -22,6 +22,9 @@ public class UsersPageServlet extends HttpServlet {
                 if (user.isAdmin() && user.active) {
                     activeAdmins++;
                 }
+                user.upcoming = ShiftDao.countUpcoming(user.id);
+                User lead = UserDao.leadOfTeam(user.teamId);
+                user.leadId = lead == null ? null : lead.id;
             }
             boolean canDeactivate = Role.canDeactivate(me);
             req.setAttribute("users", users);
@@ -45,7 +48,24 @@ public class UsersPageServlet extends HttpServlet {
             String path = req.getPathInfo();
             if (path != null && path.endsWith("/deactivate")) {
                 String idPart = path.substring(1, path.length() - "/deactivate".length());
-                ShiftDao.deactivate(Long.parseLong(idPart));
+                String targetPart = req.getParameter("target");
+                Long target = null;
+                if (targetPart != null && !targetPart.trim().isEmpty()) {
+                    target = Long.parseLong(targetPart.trim());
+                }
+                int result = ShiftDao.deactivate(Long.parseLong(idPart), target);
+                if (result == -1) {
+                    resp.sendError(404);
+                    return;
+                }
+                if (result == -2) {
+                    resp.sendRedirect(req.getContextPath() + "/users?error=target_required");
+                    return;
+                }
+                if (result == -3) {
+                    resp.sendRedirect(req.getContextPath() + "/users?error=target_invalid");
+                    return;
+                }
                 resp.sendRedirect(req.getContextPath() + "/users");
                 return;
             }

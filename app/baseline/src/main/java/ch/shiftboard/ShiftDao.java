@@ -148,6 +148,57 @@ public final class ShiftDao {
         return copied;
     }
 
+    public static int countUpcoming(long userId) throws SQLException {
+        User user = UserDao.byId(userId);
+        if (user == null) {
+            return 0;
+        }
+        String now = AppClock.nowTeamString(user.teamKey);
+        try (PreparedStatement ps = Db.connection().prepareStatement(
+                "SELECT COUNT(*) FROM shifts WHERE assignee_id = ? AND start_local > ?")) {
+            ps.setLong(1, userId);
+            ps.setString(2, now);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        }
+    }
+
+    /**
+     * Deactivates a person and moves their future shifts to the chosen target.
+     * -1: unknown user, -2: future shifts but no target, -3: invalid target.
+     */
+    public static int deactivate(long userId, Long targetId) throws SQLException {
+        User user = UserDao.byId(userId);
+        if (user == null) {
+            return -1;
+        }
+        int upcoming = countUpcoming(userId);
+        if (upcoming > 0) {
+            if (targetId == null) {
+                return -2;
+            }
+            User target = UserDao.byId(targetId);
+            if (target == null || !target.active || target.id == user.id
+                    || !target.teamKey.equals(user.teamKey)) {
+                return -3;
+            }
+        }
+        UserDao.setActive(userId, false);
+        if (upcoming == 0) {
+            return 0;
+        }
+        String now = AppClock.nowTeamString(user.teamKey);
+        try (PreparedStatement ps = Db.connection().prepareStatement(
+                "UPDATE shifts SET assignee_id = ? WHERE assignee_id = ? AND start_local > ?")) {
+            ps.setLong(1, targetId);
+            ps.setLong(2, userId);
+            ps.setString(3, now);
+            return ps.executeUpdate();
+        }
+    }
+
     public static int deactivate(long userId) throws SQLException {
         User user = UserDao.byId(userId);
         if (user == null) {

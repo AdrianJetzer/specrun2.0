@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · Schichten</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=3">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=6">
 </head>
 <body>
 <header class="topbar">
@@ -27,7 +27,7 @@
     <div class="page-head">
         <h1>Schichten</h1>
         <c:if test="${canCreate}">
-            <a class="button" data-test="btn-new" href="${pageContext.request.contextPath}/shifts/new">Neue Schicht</a>
+            <button type="button" class="button" data-test="btn-new" onclick="openShiftDialog()">Neue Schicht</button>
         </c:if>
     </div>
 
@@ -87,5 +87,6 @@
         </tbody>
     </table>
 </main>
+<jsp:include page="/WEB-INF/views/shift-dialog.jsp"/>
 </body>
 </html>

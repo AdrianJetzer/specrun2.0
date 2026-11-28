@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · <c:out value="${dateLabel}"/></title>
-    <link rel="stylesheet" href="${ctx}/css/style.css?v=5">
+    <link rel="stylesheet" href="${ctx}/css/style.css?v=6">
 </head>
 <body>
 <header class="topbar">
@@ -37,7 +37,7 @@
             </p>
         </div>
         <c:if test="${canCreate}">
-            <a class="button" data-test="btn-new" href="${ctx}/shifts/new">Neue Schicht</a>
+            <button type="button" class="button" data-test="btn-new" onclick="openShiftDialog()">Neue Schicht</button>
         </c:if>
     </div>
 
@@ -177,6 +177,7 @@
         </div>
     </section>
 </main>
-<script src="${ctx}/js/day-drag.js?v=2"></script>
+<jsp:include page="/WEB-INF/views/shift-dialog.jsp"/>
+<script src="${ctx}/js/day-drag.js?v=3"></script>
 </body>
 </html>
