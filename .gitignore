@@ -4,3 +4,6 @@ target/
 .idea/
 .vscode/
 *.log
+dist/data/*.mv.db
+dist/data/*.trace.db
+dist/data/*.lock.db

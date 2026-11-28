@@ -30,16 +30,22 @@ public final class Db {
         try {
             Class.forName("org.h2.Driver");
             close();
-            File file = new File(path).getAbsoluteFile();
-            File parent = file.getParentFile();
-            if (parent != null && !parent.exists() && !parent.mkdirs()) {
-                throw new IllegalStateException("Cannot create database directory " + parent);
+            File file = null;
+            String url;
+            if (path.startsWith("tcp:") || path.startsWith("mem:") || path.startsWith("file:")) {
+                url = "jdbc:h2:" + path + ";DB_CLOSE_ON_EXIT=FALSE";
+            } else {
+                file = new File(path).getAbsoluteFile();
+                File parent = file.getParentFile();
+                if (parent != null && !parent.exists() && !parent.mkdirs()) {
+                    throw new IllegalStateException("Cannot create database directory " + parent);
+                }
+                url = "jdbc:h2:file:" + file.getAbsolutePath() + ";DB_CLOSE_ON_EXIT=FALSE";
             }
-            String url = "jdbc:h2:file:" + file.getAbsolutePath() + ";DB_CLOSE_ON_EXIT=FALSE";
             connection = DriverManager.getConnection(url, "sa", "");
             migrate();
             SeedData.seedIfEmpty(connection);
-            LOG.info("Database ready: " + file.getAbsolutePath());
+            LOG.info("Database ready: " + (file != null ? file.getAbsolutePath() : path));
         } catch (Exception e) {
             throw new IllegalStateException("Cannot initialise database at " + path, e);
         }
