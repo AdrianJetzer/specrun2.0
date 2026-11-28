@@ -96,7 +96,7 @@
                 </a>
                 <div class="week-day-list">
                     <c:forEach items="${day.bars}" var="bar">
-                        <a class="week-shift team-${bar.shift.teamKey} kind-${bar.kind}"
+                        <a class="week-shift team-${bar.shift.teamKey}"
                            data-test="week-shift"
                            href="${ctx}/shifts/${bar.shift.id}${bar.editable ? '/edit' : ''}">
                             <span class="week-shift-time"><c:out value="${bar.timeLabel}"/></span>
@@ -119,10 +119,7 @@
         <span class="legend-item"><span class="legend-swatch team-zurich"></span>Zürich</span>
         <span class="legend-item"><span class="legend-swatch team-singapore"></span>Singapur</span>
         <span class="legend-item"><span class="legend-swatch team-denver"></span>Denver</span>
-        <span class="legend-item"><span class="legend-swatch business"></span>business</span>
-        <span class="legend-item"><span class="legend-swatch primary"></span>primary</span>
-        <span class="legend-item"><span class="legend-swatch secondary"></span>secondary</span>
-        <span class="muted">Linker Rand = Team · Hintergrund = Art · Klick auf einen Tag zeigt die Zeitachse.</span>
+        <span class="muted">Linker Rand = Team · Klick auf einen Tag zeigt die Zeitachse.</span>
     </div>
 
     <c:if test="${canCopyWeek}">

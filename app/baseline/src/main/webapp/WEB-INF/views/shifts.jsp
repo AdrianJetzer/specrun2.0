@@ -62,7 +62,6 @@
             <th>ID</th>
             <th>Team</th>
             <th>Person</th>
-            <th>Art</th>
             <th>Status</th>
             <th>Start</th>
             <th>Ende</th>
@@ -75,7 +74,6 @@
                 <td><a href="${pageContext.request.contextPath}/shifts/${shift.id}"><c:out value="${shift.id}"/></a></td>
                 <td><c:out value="${shift.teamKey}"/></td>
                 <td><c:out value="${shift.assigneeName}"/></td>
-                <td><c:out value="${shift.kind}"/></td>
                 <td><c:out value="${shift.status}"/></td>
                 <td><c:out value="${shift.start}"/></td>
                 <td><c:out value="${shift.end}"/></td>

@@ -1,6 +1,6 @@
 # Ticket 4: Schicht abgeben
 
-Lena aus Zürich hat am Freitag, 6. März, Bereitschaft und einen Arzttermin. Heute muss sie Anna, die Admin, bitten, die Schicht umzuhängen, und Anna ist nicht immer erreichbar. Lena soll ihre Schicht selbst einem Kollegen anbieten können.
+Lena aus Zürich hat am Freitag, 6. März, eine Schicht und einen Arzttermin. Heute muss sie Anna, die Admin, bitten, die Schicht umzuhängen, und Anna ist nicht immer erreichbar. Lena soll ihre Schicht selbst einem Kollegen anbieten können.
 
 ## Schnittstelle
 

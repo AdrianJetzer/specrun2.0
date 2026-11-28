@@ -1,6 +1,6 @@
 # Ticket 1: Schicht bekommt eine Notiz
 
-Priya, Lead in Singapur, plant für die Nacht ein Wartungsfenster der Datenbank. Wer dann Bereitschaft hat, soll das wissen. Heute schreibt sie es in den Chat, und die Person in der Schicht sieht es nicht.
+Priya, Lead in Singapur, plant für die Nacht ein Wartungsfenster der Datenbank. Wer dann Schicht hat, soll das wissen. Heute schreibt sie es in den Chat, und die Person in der Schicht sieht es nicht.
 
 Eine Schicht soll eine kurze Notiz tragen können.
 

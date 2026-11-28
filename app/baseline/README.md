@@ -1,6 +1,6 @@
 # Shiftboard
 
-Bereitschaftsplaner für drei Teams in drei Zeitzonen.
+Schichtplaner für drei Teams in drei Zeitzonen.
 
 ## Voraussetzungen
 

@@ -1,6 +1,6 @@
 # Ticket 10: Zeiten als UTC speichern
 
-Sarah will wissen, wie viele Stunden Bereitschaft Tom im März hatte. Die Antwort braucht einen halben Tag, weil Shiftboard Zeiten als Text in der lokalen Zeit des Teams speichert. Jede Auswertung muss Zonen und Zeitumstellung selbst nachrechnen.
+Sarah will wissen, wie viele Stunden Schicht Tom im März hatte. Die Antwort braucht einen halben Tag, weil Shiftboard Zeiten als Text in der lokalen Zeit des Teams speichert. Jede Auswertung muss Zonen und Zeitumstellung selbst nachrechnen.
 
 Jede Schicht soll ihren Beginn und ihr Ende zusätzlich als Zeitpunkt in UTC tragen, auch alle bestehenden.
 

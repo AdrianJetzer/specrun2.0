@@ -398,11 +398,9 @@ public class ShiftPageServlet extends HttpServlet {
         if (shift == null) {
             form.put("team", me.teamKey);
             form.put("assignee", me.id);
-            form.put("kind", "business");
         } else {
             form.put("team", shift.teamKey);
             form.put("assignee", shift.assigneeId);
-            form.put("kind", shift.kind);
         }
         form.put("start", start);
         form.put("end", end);
@@ -433,8 +431,7 @@ public class ShiftPageServlet extends HttpServlet {
         }
         Team team = TeamDao.byKey(String.valueOf(form.get("team")));
         long id = ShiftFormWriter.create(team.id, (Long) form.get("assignee"),
-                String.valueOf(form.get("kind")), String.valueOf(form.get("start")),
-                String.valueOf(form.get("end")));
+                String.valueOf(form.get("start")), String.valueOf(form.get("end")));
         resp.sendRedirect(req.getContextPath() + "/shifts/" + id);
     }
 
@@ -459,8 +456,7 @@ public class ShiftPageServlet extends HttpServlet {
         }
         Team team = TeamDao.byKey(String.valueOf(form.get("team")));
         ShiftDao.updateAllFields(existing.id, team.id, (Long) form.get("assignee"),
-                String.valueOf(form.get("kind")), String.valueOf(form.get("start")),
-                String.valueOf(form.get("end")));
+                String.valueOf(form.get("start")), String.valueOf(form.get("end")));
         resp.sendRedirect(req.getContextPath() + "/shifts/" + existing.id);
     }
 
@@ -506,7 +502,6 @@ public class ShiftPageServlet extends HttpServlet {
         Map<String, Object> form = new LinkedHashMap<String, Object>();
         String team = req.getParameter("team");
         String assignee = req.getParameter("assignee");
-        String kind = req.getParameter("kind");
         String start = req.getParameter("start");
         String end = req.getParameter("end");
         if (start == null || start.trim().isEmpty()) {
@@ -523,7 +518,6 @@ public class ShiftPageServlet extends HttpServlet {
             // null is reported by validation
         }
         form.put("assignee", assigneeId);
-        form.put("kind", kind == null ? "" : kind.trim());
         form.put("start", start == null ? "" : start.trim());
         form.put("end", end == null ? "" : end.trim());
         form.put("startDate", TimeUtil.datePart(form.get("start").toString()));
@@ -540,10 +534,6 @@ public class ShiftPageServlet extends HttpServlet {
         }
         if (form.get("assignee") == null) {
             return "Die Person fehlt.";
-        }
-        String kind = String.valueOf(form.get("kind"));
-        if (!"business".equals(kind) && !"primary".equals(kind) && !"secondary".equals(kind)) {
-            return "Unbekannte Schichtart.";
         }
         String start = String.valueOf(form.get("start"));
         String end = String.valueOf(form.get("end"));

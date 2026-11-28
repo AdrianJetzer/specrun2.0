@@ -1,6 +1,6 @@
 # Ticket 5: Lead gibt Abgaben frei
 
-Jonas, Lead in Zürich, erfährt am Montag, dass Marco am Freitag Lenas Bereitschaft übernommen hat. Marco hatte in derselben Woche schon vier Nächte. Jonas hätte das nicht zugelassen, wurde aber nie gefragt.
+Jonas, Lead in Zürich, erfährt am Montag, dass Marco am Freitag Lenas Schicht übernommen hat. Marco hatte in derselben Woche schon vier Schichten. Jonas hätte das nicht zugelassen, wurde aber nie gefragt.
 
 Eine Abgabe soll erst gelten, wenn ein Lead sie freigegeben hat.
 

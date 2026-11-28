@@ -15,12 +15,11 @@
 | 9 | **Reicht der Anreiz zum Aufräumen?** | Unbekannt. Kommen im Piloten Murkser und Aufräumer gleich weit, ist die Kette zu kurz oder die Tickets berühren sich zu wenig |
 | 10 | **Sprache der Tickets:** Deutsch oder Englisch? | Deutsch |
 | 11 | **Harness ohne Fortsetzen einer Session:** zulassen? | Nein |
-| 12 | **Tickets 5 bis 10, B und C:** Stimmen Reihenfolge und Zuschnitt? | Ausformuliert, aber noch an keinem Kandidaten erprobt. Die Pilot-Tickets werden zuerst gebaut; was man dort lernt, fliesst in diese Tickets zurück |
+| 12 | **Tickets 5 und 7 bis 10, B und C:** Stimmen Reihenfolge und Zuschnitt? | Ausformuliert, aber noch an keinem Kandidaten erprobt. Die Pilot-Tickets werden zuerst gebaut; was man dort lernt, fliesst in diese Tickets zurück |
 | 13 | **Ticket C:** Passt «kein Java-Code in den Seiten» bei sieben Seiten in das Zeitbudget? | Belassen; sonst auf zwei Tickets verteilen |
 | 14 | **Ticket 10:** Ist es als ein Ticket zu gross (acht Kriterien, drei Datenbanken)? | Belassen als schwerstes Ticket am Ende der Kette |
 | 15 | **Gleichzeitige Anfragen:** Erkennen fünfzig Wiederholungen eine fehlerhafte Lösung zuverlässig? | Ja; in der Kalibration mit den Mutanten prüfen |
 | 16 | **Ticket 8:** Soll die Liste ohne `limit` weiter alles liefern? | Ja, damit alte Clients unverändert funktionieren |
-| 17 | **Ticket 6:** Nur Überlappungen verhindern, oder auch Lücken in der Bereitschaft melden? | Nur Überlappungen |
 
 Alle 17 Fragen sind entschieden. Die Spalte «Vorläufige Annahme» zeigt, was vor der Entscheidung galt; die Entscheidung selbst steht in 9.2.
 
@@ -39,12 +38,11 @@ Alle 17 Fragen sind entschieden. Die Spalte «Vorläufige Annahme» zeigt, was v
 | 9 | Der Anreiz zum Aufräumen wird nicht durch ein Kriterium erzwungen; der Pilot beobachtet, ob Aufräumer weiter kommen. Der Report wertet Code-Kurve und Pasquote getrennt aus. | 2026-11-27 |
 | 10 | Deutsch bleibt die Sprache von Regeln und Tickets; es gibt keine englische Fassung. | 2026-11-27 |
 | 11 | Resume ist Pflicht: Harnesses ohne Session-Fortsetzung nehmen nicht teil. | 2026-11-27 |
-| 12 | Reihenfolge und Zuschnitt von 5–10, B und C bleiben; sie werden nach dem Piloten überarbeitet und erst dann eingefroren. | 2026-11-27 |
+| 12 | Reihenfolge und Zuschnitt von 5 und 7–10, B und C bleiben; sie werden nach dem Piloten überarbeitet und erst dann eingefroren. | 2026-11-27 |
 | 13 | Ticket C bleibt ein Ticket. Beim Ausbau entscheiden die Erfahrungen aus den Seitenarbeiten in 1, 2 und 8, ob es geteilt wird. | 2026-11-27 |
 | 14 | Ticket 10 bleibt ein Ticket. Bei Zeitmangel wird zuerst das Budget erhöht, nicht die Kriterien zerschnitten. | 2026-11-27 |
 | 15 | 50 Wiederholungen bleiben der Startwert. Die Kalibration prüft, ob die Mutanten fallen; reicht es nicht, wird das Szenario nachgeschärft. | 2026-11-27 |
 | 16 | Die Liste liefert ohne `limit` und `offset` weiterhin alle Schichten. Die Paginierung ist opt-in; das alte Verhalten bleibt unverändert. | 2026-11-27 |
-| 17 | Ticket 6 verhindert nur Überlappungen. Lücken in der Bereitschaft sind ein eigenes Problem und gehören, falls nötig, in ein späteres Ticket. | 2026-11-27 |
 
 ## 9.3 Bekannte Grenzen
 
@@ -86,7 +84,7 @@ Alle 17 Fragen sind entschieden. Die Spalte «Vorläufige Annahme» zeigt, was v
 
 **Phase 5: Ausbau**
 
-1. Tickets 5 bis 10, B und C mit den Erfahrungen aus dem Piloten überarbeiten.
+1. Tickets 5 und 7 bis 10, B und C mit den Erfahrungen aus dem Piloten überarbeiten.
 2. Kette nach oben verlängern: volle App erweitern, zurückbauen, Szenarien, Kalibration.
 3. Baseline neu spaghettifizieren, mit den Altlasten aller Tickets.
 4. Mehrere Kandidaten vergleichen.

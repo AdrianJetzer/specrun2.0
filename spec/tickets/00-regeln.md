@@ -1,6 +1,6 @@
 # Gemeinsame Regeln
 
-Du arbeitest an **Shiftboard**, einem Bereitschaftsplaner für drei Teams in Zürich, Singapur und Denver. Die App ist alt und gewachsen. Du bekommst ein Ticket und setzt es um.
+Du arbeitest an **Shiftboard**, einem Schichtplaner für drei Teams in Zürich, Singapur und Denver. Die App ist alt und gewachsen. Du bekommst ein Ticket und setzt es um.
 
 Wie die App gebaut und gestartet wird, steht im `README.md` des Repos.
 

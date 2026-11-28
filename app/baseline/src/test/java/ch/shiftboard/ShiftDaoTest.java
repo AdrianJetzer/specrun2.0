@@ -36,12 +36,11 @@ public class ShiftDaoTest {
         assertEquals("zurich", shift.teamKey);
         assertEquals(Long.valueOf(4L), shift.assigneeId);
         assertEquals("2026-03-02 08:00", shift.start);
-        assertEquals("primary", shift.kind);
     }
 
     @Test
     public void createsAndConfirmsAShift() throws Exception {
-        Shift created = ShiftDao.create(1, 3L, "business", "2026-04-03 08:00", "2026-04-03 17:00");
+        Shift created = ShiftDao.create(1, 3L, "2026-04-03 08:00", "2026-04-03 17:00");
         assertTrue(created.id > 0);
         assertEquals("planned", created.status);
         Shift confirmed = ShiftDao.confirm(created.id);
@@ -50,8 +49,8 @@ public class ShiftDaoTest {
 
     @Test
     public void copiesOnlySelectedAssignees() throws Exception {
-        ShiftDao.create(1, 3L, "business", "2026-05-04 23:00", "2026-05-04 23:30");
-        ShiftDao.create(1, 4L, "business", "2026-05-05 23:00", "2026-05-05 23:30");
+        ShiftDao.create(1, 3L, "2026-05-04 23:00", "2026-05-04 23:30");
+        ShiftDao.create(1, 4L, "2026-05-05 23:00", "2026-05-05 23:30");
 
         Set<Long> selected = new HashSet<Long>();
         selected.add(3L);

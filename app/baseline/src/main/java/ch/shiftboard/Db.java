@@ -87,6 +87,8 @@ public final class Db {
         switch (version) {
             case 1:
                 return "grundschema";
+            case 2:
+                return "ohne-art";
             default:
                 return String.valueOf(version);
         }

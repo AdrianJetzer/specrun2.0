@@ -14,7 +14,7 @@ import java.util.Set;
 public final class ShiftDao {
     private static final String SELECT =
             "SELECT s.id, s.team_id, t.key AS team_key, t.name AS team_name, s.assignee_id, "
-                    + "s.start_local, s.end_local, s.kind, s.status "
+                    + "s.start_local, s.end_local, s.status "
                     + "FROM shifts s JOIN teams t ON t.id = s.team_id ";
 
     private ShiftDao() {
@@ -60,10 +60,10 @@ public final class ShiftDao {
         }
     }
 
-    public static Shift create(long teamId, Long assigneeId, String kind, String start, String end)
+    public static Shift create(long teamId, Long assigneeId, String start, String end)
             throws SQLException {
-        String sql = "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, kind, status) "
-                + "VALUES(?,?,?,?,?, 'planned')";
+        String sql = "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, status) "
+                + "VALUES(?,?,?,?, 'planned')";
         try (PreparedStatement ps = Db.connection().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setLong(1, teamId);
             if (assigneeId == null) {
@@ -73,7 +73,6 @@ public final class ShiftDao {
             }
             ps.setString(3, start);
             ps.setString(4, end);
-            ps.setString(5, kind);
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -84,10 +83,10 @@ public final class ShiftDao {
         throw new SQLException("No generated shift id");
     }
 
-    public static Shift updateAllFields(long id, long teamId, Long assigneeId, String kind,
+    public static Shift updateAllFields(long id, long teamId, Long assigneeId,
                                         String start, String end) throws SQLException {
-        String sql = "UPDATE shifts SET team_id = ?, assignee_id = ?, start_local = ?, end_local = ?, "
-                + "kind = ? WHERE id = ?";
+        String sql = "UPDATE shifts SET team_id = ?, assignee_id = ?, start_local = ?, end_local = ? "
+                + "WHERE id = ?";
         try (PreparedStatement ps = Db.connection().prepareStatement(sql)) {
             ps.setLong(1, teamId);
             if (assigneeId == null) {
@@ -97,8 +96,7 @@ public final class ShiftDao {
             }
             ps.setString(3, start);
             ps.setString(4, end);
-            ps.setString(5, kind);
-            ps.setLong(6, id);
+            ps.setLong(5, id);
             ps.executeUpdate();
         }
         return byId(id);
@@ -124,8 +122,8 @@ public final class ShiftDao {
         String to = monday.plusDays(6).toString();
         List<Shift> source = list(teamKey, from, to);
         int copied = 0;
-        String insert = "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, kind, status) "
-                + "VALUES(?,?,?,?,?,?)";
+        String insert = "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, status) "
+                + "VALUES(?,?,?,?,?)";
         for (Shift shift : source) {
             if (assignees != null
                     && (shift.assigneeId == null || !assignees.contains(shift.assigneeId))) {
@@ -142,8 +140,7 @@ public final class ShiftDao {
                 }
                 ps.setString(3, newStart);
                 ps.setString(4, newEnd);
-                ps.setString(5, shift.kind);
-                ps.setString(6, shift.status);
+                ps.setString(5, shift.status);
                 ps.executeUpdate();
             }
             copied++;
@@ -181,7 +178,6 @@ public final class ShiftDao {
         shift.assigneeId = rs.wasNull() ? null : assignee;
         shift.start = rs.getString("start_local");
         shift.end = rs.getString("end_local");
-        shift.kind = rs.getString("kind");
         shift.status = rs.getString("status");
         return shift;
     }

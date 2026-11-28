@@ -4,7 +4,7 @@
 
 Jeder Lauf ergibt eine Zeile:
 
-> Kam bis Ticket 6, davon 4 im ersten Anlauf.
+> Kam bis Ticket 5, davon 4 im ersten Anlauf.
 
 | Zahl | Bedeutung |
 |---|---|

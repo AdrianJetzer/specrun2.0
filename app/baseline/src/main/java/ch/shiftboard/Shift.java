@@ -7,7 +7,6 @@ public class Shift {
     public String teamName;
     public Long assigneeId;
     public String assigneeName;
-    public String kind;
     public String status;
     public String start;
     public String end;
@@ -31,10 +30,6 @@ public class Shift {
 
     public String getAssigneeName() {
         return assigneeName;
-    }
-
-    public String getKind() {
-        return kind;
     }
 
     public String getStatus() {

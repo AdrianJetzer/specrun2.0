@@ -29,7 +29,7 @@ ist eine Zeile, zum Beispiel:
 | [`spec/bilder/`](spec/bilder/) | Drei Bilder zum Ablauf, zu Stufen und zur Kette |
 | [`app/baseline/`](app/baseline/) | Die Shiftboard-Baseline: die App, auf der die Tickets aufsetzen |
 
-Die App ist ein Bereitschaftsplaner für drei Teams in drei Zeitzonen
+Die App ist ein Schichtplaner für drei Teams in drei Zeitzonen
 (Zürich, Singapur, Denver) mit Java 8, Maven und einer H2-Datenbank.
 
 ## Was hier bewusst nicht liegt

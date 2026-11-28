@@ -1,6 +1,6 @@
 # Ticket 7: Jede Umbesetzung landet im Audit
 
-Am Montag fragt Sarah, Lead in Denver, warum Tom am Wochenende Bereitschaft hatte. Im Plan vom Freitag stand jemand anderes. Niemand kann sagen, wer die Schicht wann umgehängt hat.
+Am Montag fragt Sarah, Lead in Denver, warum Tom am Wochenende Schicht hatte. Im Plan vom Freitag stand jemand anderes. Niemand kann sagen, wer die Schicht wann umgehängt hat.
 
 Jedes Mal, wenn eine Schicht die Person wechselt, soll das festgehalten werden.
 
@@ -31,4 +31,4 @@ Jedes Mal, wenn eine Schicht die Person wechselt, soll das festgehalten werden.
 
 ## Nicht verlangt
 
-Andere Änderungen festhalten (Zeit, Art, Notiz). Einträge ändern oder löschen. Oberfläche. Rückwirkende Einträge für frühere Umbesetzungen.
+Andere Änderungen festhalten (Zeit, Notiz). Einträge ändern oder löschen. Oberfläche. Rückwirkende Einträge für frühere Umbesetzungen.

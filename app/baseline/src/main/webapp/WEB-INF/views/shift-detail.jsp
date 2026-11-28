@@ -32,8 +32,6 @@
         <dd><c:out value="${shift.teamKey}"/></dd>
         <dt>Person</dt>
         <dd><c:out value="${shift.assigneeName}"/></dd>
-        <dt>Art</dt>
-        <dd><c:out value="${shift.kind}"/></dd>
         <dt>Status</dt>
         <dd><c:out value="${shift.status}"/></dd>
         <dt>Team-Zeit</dt>

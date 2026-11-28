@@ -29,13 +29,13 @@ USERS = [
 ]
 
 NAMED = [
-    (17, 1, 4, "2026-03-02 08:00", "2026-03-02 17:00", "primary", "planned"),
-    (19, 3, 8, "2026-03-02 08:00", "2026-03-02 17:00", "primary", "planned"),
-    (21, 1, 3, "2026-03-06 08:00", "2026-03-06 17:00", "primary", "planned"),
-    (28, 1, 4, "2026-03-22 02:30", "2026-03-22 08:00", "secondary", "planned"),
-    (31, 1, 3, "2026-03-29 02:30", "2026-03-29 08:00", "secondary", "planned"),
-    (40, 3, 8, "2026-03-09 08:00", "2026-03-09 17:00", "primary", "planned"),
-    (41, 2, 6, "2026-03-10 07:00", "2026-03-10 16:00", "primary", "planned"),
+    (17, 1, 4, "2026-03-02 08:00", "2026-03-02 17:00", "planned"),
+    (19, 3, 8, "2026-03-02 08:00", "2026-03-02 17:00", "planned"),
+    (21, 1, 3, "2026-03-06 08:00", "2026-03-06 17:00", "planned"),
+    (28, 1, 4, "2026-03-22 02:30", "2026-03-22 08:00", "planned"),
+    (31, 1, 3, "2026-03-29 02:30", "2026-03-29 08:00", "planned"),
+    (40, 3, 8, "2026-03-09 08:00", "2026-03-09 17:00", "planned"),
+    (41, 2, 6, "2026-03-10 07:00", "2026-03-10 16:00", "planned"),
 ]
 
 
@@ -67,9 +67,9 @@ for user in USERS:
     )
 for shift in NAMED:
     lines.append(
-        "INSERT INTO shifts(id, team_id, assignee_id, start_local, end_local, kind, status) "
-        "VALUES(%d, %d, %d, %s, %s, %s, %s);"
-        % (shift[0], shift[1], shift[2], q(shift[3]), q(shift[4]), q(shift[5]), q(shift[6]))
+        "INSERT INTO shifts(id, team_id, assignee_id, start_local, end_local, status) "
+        "VALUES(%d, %d, %d, %s, %s, %s);"
+        % (shift[0], shift[1], shift[2], q(shift[3]), q(shift[4]), q(shift[5]))
     )
 lines.append("ALTER TABLE shifts ALTER COLUMN id RESTART WITH 1000;")
 
@@ -81,8 +81,8 @@ while current <= end:
         for team_id, start, finish in ((1, "08:00", "17:00"), (2, "07:00", "16:00"), (3, "08:00", "17:00")):
             status = "confirmed" if current < date(2026, 2, 27) else "planned"
             lines.append(
-                "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, kind, status) "
-                "VALUES(%d, %d, %s, %s, 'business', %s);"
+                "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, status) "
+                "VALUES(%d, %d, %s, %s, %s);"
                 % (
                     team_id,
                     assignee(team_id, index),

@@ -53,14 +53,6 @@
             </select>
         </label>
 
-        <label>Art
-            <select name="kind">
-                <option value="business" <c:if test="${form.kind == 'business'}">selected</c:if>>business</option>
-                <option value="primary" <c:if test="${form.kind == 'primary'}">selected</c:if>>primary</option>
-                <option value="secondary" <c:if test="${form.kind == 'secondary'}">selected</c:if>>secondary</option>
-            </select>
-        </label>
-
         <div class="form-row">
             <label>Start (Datum)
                 <input type="date" name="start_date" value="<c:out value="${form.startDate}"/>">

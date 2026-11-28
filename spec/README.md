@@ -13,7 +13,7 @@ Ein KI-Agent bekommt eine alte, gewachsene App und arbeitet eine Reihe von Ticke
 
 Das Ergebnis ist eine Zeile:
 
-> Kam bis Ticket 6, davon 4 im ersten Anlauf.
+> Kam bis Ticket 5, davon 4 im ersten Anlauf.
 
 **Leitsatz:** Greenfield ist die Demo. Brownfield ist der Job.
 
@@ -66,8 +66,8 @@ Wer fünf Minuten hat, liest `01-idee.md`. Wer ein Ticket schreiben will, liest 
 |---|---|
 | Konzept, Lauf, Prüfung, Ergebnis | festgelegt |
 | Shiftboard: Baseline (Funktionen, API, Testdaten) | festgelegt, soweit die Tickets es brauchen |
-| Alle 14 Tickets (1, 1.5, 2–10, A, B, C) | ausformuliert, mit internen Unterlagen |
+| Alle 13 Tickets (1, 1.5, 2, 3, 4, 5, 7, 8, 9, 10, A, B, C) | ausformuliert, mit internen Unterlagen |
 | Pilot | die ersten sechs Tickets: 1, 1.5, 2, 3, A, 4 |
 | Die 17 Fragen | alle entschieden am 2026-11-27, siehe `09-offen-und-roadmap.md` |
 | Budgets, Zahl der Läufe, Rolle der Kandidaten-Spec | entschieden am 2026-11-27, siehe `09-offen-und-roadmap.md` |
-| Code von App, Judge und Runner | existiert noch nicht |
+| Code von App, Judge und Runner | App und Baseline existieren; Judge und Runner sind Autorenwerkzeuge und nicht öffentlich |

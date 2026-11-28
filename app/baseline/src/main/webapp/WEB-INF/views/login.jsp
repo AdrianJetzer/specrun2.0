@@ -10,7 +10,7 @@
 <body class="login-page">
 <main class="login-box">
     <h1>Shiftboard</h1>
-    <p class="muted">Bereitschaftsplanung für Zürich, Singapur und Denver.</p>
+    <p class="muted">Schichtplanung für Zürich, Singapur und Denver.</p>
 
     <c:if test="${not empty error}">
         <div class="error" data-test="form-error"><c:out value="${error}"/></div>

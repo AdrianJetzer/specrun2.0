@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <title>Shiftboard · <c:out value="${dateLabel}"/></title>
-    <link rel="stylesheet" href="${ctx}/css/style.css?v=3">
+    <link rel="stylesheet" href="${ctx}/css/style.css?v=5">
 </head>
 <body>
 <header class="topbar">
@@ -44,10 +44,11 @@
     <div class="day-controls">
         <form class="day-form" method="get" action="${ctx}/shifts/day">
             <label>Datum
-                <input type="date" name="date" value="<c:out value="${date}"/>">
+                <input type="date" name="date" value="<c:out value="${date}"/>"
+                       onchange="this.form.submit()">
             </label>
             <label>Team
-                <select name="team">
+                <select name="team" onchange="this.form.submit()">
                     <option value="all" <c:if test="${selectedTeam == 'all'}">selected</c:if>>Alle Teams</option>
                     <c:forEach items="${teams}" var="t">
                         <option value="${t.key}" <c:if test="${t.key == selectedTeam}">selected</c:if>>
@@ -57,7 +58,7 @@
                 </select>
             </label>
             <label>Zeitzone
-                <select name="zone">
+                <select name="zone" onchange="this.form.submit()">
                     <option value="team" <c:if test="${zoneMode == 'team'}">selected</c:if>>Team-Zeit (lokal)</option>
                     <option value="Europe/Zurich" <c:if test="${zoneMode == 'Europe/Zurich'}">selected</c:if>>Gemeinsam: Zürich</option>
                     <option value="UTC" <c:if test="${zoneMode == 'UTC'}">selected</c:if>>Gemeinsam: UTC</option>
@@ -65,7 +66,6 @@
                     <option value="America/Denver" <c:if test="${zoneMode == 'America/Denver'}">selected</c:if>>Gemeinsam: Denver</option>
                 </select>
             </label>
-            <button type="submit">Anzeigen</button>
         </form>
         <div class="day-nav">
             <a class="icon-button" title="Vorheriger Tag"
@@ -92,22 +92,21 @@
             <div>
                 <h2><c:out value="${dateLabel}"/></h2>
                 <p class="muted"><c:out value="${totalShifts}"/> Schichten in <c:out value="${teamRows.size()}"/> Teams</p>
+                <p class="muted small drag-hint">
+                    Ziehen = verschieben, auch angeschnittene Schichten ·
+                    <span class="kbd">[</span> / <span class="kbd">]</span> = echte Kanten ändern
+                </p>
             </div>
             <div class="legend">
                 <span class="legend-title">Team</span>
                 <span><i class="swatch team-zurich"></i>Zürich</span>
                 <span><i class="swatch team-singapore"></i>Singapur</span>
                 <span><i class="swatch team-denver"></i>Denver</span>
-                <span class="legend-sep"></span>
-                <span class="legend-title">Art</span>
-                <span><i class="kind-mark kind-business"></i>business</span>
-                <span><i class="kind-mark kind-primary"></i>primary</span>
-                <span><i class="kind-mark kind-secondary"></i>secondary</span>
             </div>
         </div>
 
         <div class="day-scroll">
-            <div class="timeline">
+            <div class="timeline" data-date="${date}" data-zone="${zoneMode}" data-display-zone="${displayZone}" data-context="${ctx}">
                 <div class="timeline-head">
                     <div class="timeline-corner">Team</div>
                     <div class="timeline-hours">
@@ -138,13 +137,34 @@
                                 <span class="now-line" style="left:${nowPercent}%;"></span>
                             </c:if>
                             <c:forEach items="${row.bars}" var="bar">
-                                <a class="day-bar team-${bar.shift.teamKey} kind-${bar.kind}"
+                                <c:set var="canDrag" value="${bar.movable}"/>
+                                <a class="day-bar team-${bar.shift.teamKey} ${canDrag ? 'can-drag' : ''}"
                                    data-test="day-bar"
+                                   data-shift-id="${bar.shift.id}"
+                                   data-team="${bar.shift.teamKey}"
+                                   data-assignee="${bar.shift.assigneeId}"
+                                   data-start="<c:out value="${bar.shift.start}"/>"
+                                   data-end="<c:out value="${bar.shift.end}"/>"
+                                   data-start-minute="${bar.startMinute}"
+                                   data-end-minute="${bar.endMinute}"
+                                   data-full-start-minute="${bar.fullStartMinute}"
+                                   data-full-end-minute="${bar.fullEndMinute}"
+                                   data-full-segment="${bar.fullSegment}"
+                                   data-team-zone="${row.zone}"
+                                   draggable="false"
                                    style="left:${bar.startMinute * 100 / 1440}%; width:${(bar.endMinute - bar.startMinute) * 100 / 1440}%; top:${bar.lane * 38 + 4}px;"
                                    title="${bar.person} · ${bar.timeLabel}"
                                    href="${ctx}/shifts/${bar.shift.id}${bar.editable ? '/edit' : ''}">
+                                    <c:if test="${bar.resizeStart}">
+                                        <span class="bar-handle bar-handle-start" title="Startzeit ändern"
+                                              aria-hidden="true"></span>
+                                    </c:if>
                                     <span class="day-bar-person"><c:out value="${bar.person}"/></span>
                                     <span class="day-bar-time"><c:out value="${bar.segmentLabel}"/></span>
+                                    <c:if test="${bar.resizeEnd}">
+                                        <span class="bar-handle bar-handle-end" title="Endzeit ändern"
+                                              aria-hidden="true"></span>
+                                    </c:if>
                                 </a>
                             </c:forEach>
                             <c:if test="${row.count == 0}">
@@ -157,5 +177,6 @@
         </div>
     </section>
 </main>
+<script src="${ctx}/js/day-drag.js?v=2"></script>
 </body>
 </html>

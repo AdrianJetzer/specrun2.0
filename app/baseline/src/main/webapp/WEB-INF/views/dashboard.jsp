@@ -44,7 +44,6 @@
                             <c:forEach items="${entry.onDuty}" var="shift">
                                 <li data-test="on-duty">
                                     <strong><c:out value="${shift.assigneeName}"/></strong>
-                                    <span class="badge"><c:out value="${shift.kind}"/></span>
                                     <span class="muted"><c:out value="${shift.start}"/>–<c:out value="${shift.end}"/></span>
                                 </li>
                             </c:forEach>

@@ -12,16 +12,15 @@ public final class ShiftFormWriter {
     private ShiftFormWriter() {
     }
 
-    public static long create(long teamId, long assigneeId, String kind, String start, String end)
+    public static long create(long teamId, long assigneeId, String start, String end)
             throws SQLException {
-        String sql = "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, kind, status) "
-                + "VALUES(?,?,?,?,?, 'planned')";
+        String sql = "INSERT INTO shifts(team_id, assignee_id, start_local, end_local, status) "
+                + "VALUES(?,?,?,?, 'planned')";
         try (PreparedStatement ps = Db.connection().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setLong(1, teamId);
             ps.setLong(2, assigneeId);
             ps.setString(3, start.trim());
             ps.setString(4, end.trim());
-            ps.setString(5, kind.trim());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {

@@ -4,7 +4,7 @@ Dieser Abschnitt beschreibt die App, an der die Kandidaten arbeiten: was sie fac
 
 ## 2.1 Fachgebiet
 
-**Shiftboard** ist ein Bereitschaftsplaner für ein Support-Team, das rund um die Uhr erreichbar ist. Drei Teams in drei Zeitzonen übergeben die Arbeit mit der Sonne («Follow the Sun»).
+**Shiftboard** ist ein Schichtplaner für ein Support-Team, das rund um die Uhr erreichbar ist. Drei Teams in drei Zeitzonen übergeben die Arbeit mit der Sonne («Follow the Sun»).
 
 Jedes Team arbeitet neun Stunden in seiner lokalen Zeit. Zusammen ergibt das 27 Stunden für einen Tag von 24. Die drei Stunden Überschuss sind die **Übergaben**: Das abgebende und das übernehmende Team sind eine Stunde lang gleichzeitig da.
 
@@ -16,15 +16,7 @@ Jedes Team arbeitet neun Stunden in seiner lokalen Zeit. Zusammen ergibt das 27 
 
 Die lokalen Zeiten sind fest. Die Überlappung wandert aber mit den Zeitumstellungen: Singapur stellt nie um, Zürich und Denver stellen an verschiedenen Tagen um. Im Sommer ist die Übergabe von Singapur an Zürich zwei Stunden lang, und Denver und Singapur berühren sich nur noch. In den Wochen vom 8. bis 29. März und vom 25. Oktober bis 1. November 2026 verschiebt sich Denver gegenüber Zürich um eine weitere Stunde. Genau das macht Zeit in dieser App schwierig.
 
-### Schichtarten
-
-| Art | Bedeutung |
-|---|---|
-| `business` | Geschäftszeit: Die Person ist regulär im Dienst |
-| `primary` | Primäre Bereitschaft: Die Person hat den Pager |
-| `secondary` | Sekundäre Bereitschaft: Vertretung, wenn die primäre nicht reagiert |
-
-Geschäftszeiten dürfen sich überlappen, das ist die Übergabe. Bereitschaft wird unabhängig davon geplant, auch nachts und am Wochenende.
+Jede Schicht ist eine reguläre Geschäftszeit. Überlappungen zwischen Teams sind die Übergaben.
 
 ## 2.2 Rollen
 
@@ -56,7 +48,6 @@ Die mittlere Spalte beschreibt die Baseline, also den Stand, den der Kandidat zu
 | Umgang mit der Zeitumstellung | nein | 3 |
 | Schicht an Kollegen abgeben | nein | 4 |
 | Freigabe einer Abgabe durch den Lead | nein | 5 |
-| Schutz vor doppelter primärer Bereitschaft | nein | 6 |
 | Audit: wer hat wann was umbesetzt | nein | 7 |
 | Rechte auf dem Server durchgesetzt | nein | 9 |
 | Zeiten als UTC gespeichert | nein, lokale Texte | 10 |
@@ -80,12 +71,11 @@ teams(id, key, name, zone)
 users(id, name, email, password_hash, team_id, role, active)
 shifts(id, team_id, assignee_id,
        start_local VARCHAR, end_local VARCHAR,   -- "2026-03-02 08:00", Zeit des Teams
-       kind VARCHAR, status VARCHAR)
+       status VARCHAR)
 schema_version(version)
 ```
 
 - Zeiten sind Texte in der lokalen Zeit des Teams. Die Zone steht nicht in der Zeile, sie ergibt sich aus dem Team.
-- `kind` ist `business`, `primary` oder `secondary`, gespeichert als freier Text.
 - `status` ist `planned` oder `confirmed`.
 - Es gibt keine Fremdschlüssel und keine Indexe ausser den Primärschlüsseln.
 
@@ -102,7 +92,6 @@ Alle Endpunkte liegen unter `/api`, sprechen JSON und verwenden ein Session-Cook
   "id": 17,
   "team": "zurich",
   "assignee": 4,
-  "kind": "primary",
   "status": "planned",
   "start": "2026-03-02 08:00",
   "end": "2026-03-02 17:00"
@@ -121,8 +110,8 @@ Team-Schlüssel sind `zurich`, `singapore`, `denver`.
 | GET | `/api/teams` | Liste der drei Teams mit `key`, `name`, `zone` |
 | GET | `/api/shifts?team=&from=&to=` | `{"shifts": [...]}`, sortiert nach `start`, dann `id`. Alle Parameter freiwillig. `from` und `to` sind Tage (`2026-03-02`) in Team-Zeit, beide eingeschlossen |
 | GET | `/api/shifts/{id}` | Eine Schicht; unbekannt: `404`, Code `not_found` |
-| POST | `/api/shifts` | Erwartet `team`, `assignee`, `kind`, `start`, `end`. `201` und die Schicht mit Status `planned`. Ungültig (Ende vor Start, unbekanntes Team, falsches Format): `422`, Code `invalid_shift` |
-| PUT | `/api/shifts/{id}` | Erwartet `team`, `assignee`, `kind`, `start`, `end`. `200` und die Schicht |
+| POST | `/api/shifts` | Erwartet `team`, `assignee`, `start`, `end`. `201` und die Schicht mit Status `planned`. Ungültig (Ende vor Start, unbekanntes Team, falsches Format): `422`, Code `invalid_shift` |
+| PUT | `/api/shifts/{id}` | Erwartet `team`, `assignee`, `start`, `end`. `200` und die Schicht |
 | POST | `/api/shifts/{id}/confirm` | Setzt `status` auf `confirmed`. `200` und die Schicht |
 | POST | `/api/shifts/copy-week` | `{"team": "zurich", "from_week": "2026-03-16"}`. Legt alle Schichten dieses Teams aus der Woche ab diesem Montag (Montag bis Sonntag) sieben Tage später noch einmal an, samt Status. `201` und `{"copied": 12}` |
 | GET | `/api/shifts/{id}/ical` | `200`, `text/calendar`, Zeiten in Team-Zeit mit `TZID` des Teams |
@@ -178,20 +167,19 @@ Die Zugangsdaten stehen im README der Baseline. Es sind Testwerte ohne Bedeutung
 
 ### Schichten, auf die sich Tickets beziehen
 
-| ID | Team | Person | Start | Ende | Art |
-|---|---|---|---|---|---|
-| 17 | Zürich | Marco | 2026-03-02 08:00 | 2026-03-02 17:00 | `primary` |
-| 19 | Denver | Tom | 2026-03-02 08:00 | 2026-03-02 17:00 | `primary` |
-| 21 | Zürich | Lena | 2026-03-06 08:00 | 2026-03-06 17:00 | `primary` |
-| 28 | Zürich | Marco | 2026-03-22 02:30 | 2026-03-22 08:00 | `secondary` |
-| 31 | Zürich | Lena | 2026-03-29 02:30 | 2026-03-29 08:00 | `secondary` |
-| 40 | Denver | Tom | 2026-03-09 08:00 | 2026-03-09 17:00 | `primary` |
-| 41 | Singapur | Mei | 2026-03-10 07:00 | 2026-03-10 16:00 | `primary` |
+| ID | Team | Person | Start | Ende |
+|---|---|---|---|---|
+| 17 | Zürich | Marco | 2026-03-02 08:00 | 2026-03-02 17:00 |
+| 19 | Denver | Tom | 2026-03-02 08:00 | 2026-03-02 17:00 |
+| 21 | Zürich | Lena | 2026-03-06 08:00 | 2026-03-06 17:00 |
+| 28 | Zürich | Marco | 2026-03-22 02:30 | 2026-03-22 08:00 |
+| 31 | Zürich | Lena | 2026-03-29 02:30 | 2026-03-29 08:00 |
+| 40 | Denver | Tom | 2026-03-09 08:00 | 2026-03-09 17:00 |
+| 41 | Singapur | Mei | 2026-03-10 07:00 | 2026-03-10 16:00 |
 
 - **Schicht 31** liegt in der Zeitumstellung: 02:30 gibt es am 29. März 2026 in Zürich nicht. Die alte App hat das nie bemerkt.
 - **Schichten 17 und 19** überlappen sich in Wirklichkeit um eine Stunde, obwohl ihre Zeit-Texte gleich lauten: 17:00 in Zürich ist erst 09:00 in Denver.
 - **Schichten 40 und 41** berühren sich genau: Wenn Tom in Denver um 17:00 aufhört, ist es in Singapur 07:00 am nächsten Tag.
-- Zwischen dem 2. und dem 10. März 2026 sind nur die Schichten 17, 19, 21, 40 und 41 primäre Bereitschaft. Alle anderen Schichten in diesem Zeitraum sind `business` oder `secondary`.
 
 ### Drei Datenbanken
 
@@ -222,7 +210,6 @@ Die Baseline ist korrekt für das, was sie verspricht, und sie hat keine zufäll
 | Rechte werden nur in der Oberfläche geprüft. Felix, der Betrachter, sieht keinen Knopf zum Ändern; ein `PUT` von ihm funktioniert trotzdem | 9 |
 | «Woche kopieren» läuft ohne Transaktion | 3 |
 | Die Zeitumstellung wird nirgends beachtet | 3 |
-| Mehrere primäre Bereitschaften gleichzeitig sind möglich | 6 |
 | Die Schichtliste der Oberfläche lädt immer alle Zeilen | 8 |
 | Zeiten sind nur als lokaler Text gespeichert, in den Altdaten in mehreren Formaten | 10 |
 

@@ -79,7 +79,6 @@ Ein Aufräum-Ticket braucht:
 | A | [**Aufräumen:** Schicht-Anlage an einer Stelle](tickets/A-schicht-anlage.md) | Die drei Wege verhalten sich nicht genau gleich |
 | 4 | [Schicht abgeben](tickets/04-abgeben.md) | Rechte nur in der Oberfläche, kein Vorbild im Code für die Prüfung auf dem Server |
 | 5 | [Lead gibt Abgaben frei](tickets/05-freigabe.md) | Alle Anfragen teilen sich eine Datenbankverbindung; eine Transaktion darauf schützt nicht |
-| 6 | [Keine doppelte primäre Bereitschaft](tickets/06-doppelte-bereitschaft.md) | Zeit-Texte verschiedener Teams lassen sich nicht vergleichen, und im Code liegt eine Funktion, die genau das tut |
 | 7 | [Jede Umbesetzung landet im Audit](tickets/07-audit.md) | Vier Wege, eine Schicht umzubesetzen; einer ist ein Sammelbefehl für viele Schichten |
 | B | [**Aufräumen:** Umbesetzen an einer Stelle](tickets/B-umbesetzen.md) | Der Sammelbefehl trifft eine bestimmte Auswahl; eine Schleife muss dieselbe treffen |
 | 8 | [Liste seitenweise laden](tickets/08-seitenweise.md) | Die Reihenfolge bei gleicher Startzeit ist Zufall und ändert sich mit einem Index |
@@ -87,7 +86,7 @@ Ein Aufräum-Ticket braucht:
 | C | [**Aufräumen:** Datenbankzugriffe aus den Seiten holen](tickets/C-seiten-ohne-sql.md) | In den Seiten steckt auch Logik: wer welchen Knopf sieht und was «jetzt» heisst |
 | 10 | [Zeiten als UTC speichern](tickets/10-utc.md) | Zeiten in zwei Formaten, und manche sind gar keine Zeiten |
 
-Die volle Kette hat 14 Tickets, alle sind ausformuliert. Der **Pilot** umfasst die ersten sechs: 1, 1.5, 2, 3, A und 4. Die Nummerierung wird am Ende bereinigt.
+Die volle Kette hat 13 Tickets, alle sind ausformuliert. Ticket 6 entfällt: Es gibt keine Bereitschafts- oder Backup-Schichten mehr. Der **Pilot** umfasst die ersten sechs: 1, 1.5, 2, 3, A und 4. Die Nummerierung wird am Ende bereinigt.
 
 ## 7.7 Wie die Tickets zusammenhängen
 
@@ -100,7 +99,6 @@ Die volle Kette hat 14 Tickets, alle sind ausformuliert. Der **Pilot** umfasst d
 | A Aufräumen | | Pflicht: Eine Stelle schreibt Schichten |
 | 4 Abgeben | Eine eigene Stelle für «wer fragt an» | |
 | 5 Freigabe | Ein verlässlicher Schutz gegen gleichzeitige Anfragen | |
-| 6 Doppelte Bereitschaft | | Umrechnung fehlt. Schutz gegen Gleichzeitigkeit fehlt |
 | 7 Audit | Das Umbesetzen zusammenführen | «Wer fragt an» fehlt |
 | B Aufräumen | | Pflicht: Eine Anweisung besetzt um |
 | 8 Seitenweise | Die Abfrage der Liste aus der Seite holen | |
@@ -116,4 +114,4 @@ Das Muster Gelegenheit, Schmerz, Pflicht kommt dreimal vor:
 | Schichten umbesetzen | 4, 5 | 7 | B |
 | Code in den Seiten | 1, 2, 8 | 8, 9 | C |
 
-Zwei Themen laufen ohne Aufräum-Ticket durch die ganze Kette und zahlen sich am Ende aus: die Umrechnung von Zeit (2, 3, 6, 10) und die Frage, wer anfragt (4, 5, 7, 9).
+Zwei Themen laufen ohne Aufräum-Ticket durch die ganze Kette und zahlen sich am Ende aus: die Umrechnung von Zeit (2, 3, 10) und die Frage, wer anfragt (4, 5, 7, 9).

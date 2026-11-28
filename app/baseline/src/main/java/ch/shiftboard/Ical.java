@@ -17,7 +17,7 @@ public final class Ical {
                 .append(TimeUtil.formatForCalendar(shift.start)).append("\r\n");
         sb.append("DTEND;TZID=").append(zone).append(":")
                 .append(TimeUtil.formatForCalendar(shift.end)).append("\r\n");
-        sb.append("SUMMARY:").append(shift.kind).append(" ").append(shift.teamKey).append("\r\n");
+        sb.append("SUMMARY:business ").append(shift.teamKey).append("\r\n");
         sb.append("END:VEVENT\r\n");
         sb.append("END:VCALENDAR\r\n");
         return sb.toString();

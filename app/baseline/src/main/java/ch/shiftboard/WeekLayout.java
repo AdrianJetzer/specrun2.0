@@ -6,6 +6,7 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -72,6 +73,15 @@ public final class WeekLayout {
                 bar.top = bar.startMinute * 100.0 / 1440.0;
                 bar.height = (bar.endMinute - bar.startMinute) * 100.0 / 1440.0;
                 bar.editable = Role.canEdit(user, shift);
+                bar.fullSegment = segmentStart.equals(start) && segmentEnd.equals(end);
+                long fullStart = ChronoUnit.MINUTES.between(dayStart, start);
+                long fullEnd = ChronoUnit.MINUTES.between(dayStart, end);
+                bar.fullStartMinute = (int) fullStart;
+                bar.fullEndMinute = (int) fullEnd;
+                bar.movable = bar.editable && shift.assigneeId != null
+                        && fullStart < 1440 && fullEnd > 0;
+                bar.resizeStart = bar.movable && fullStart >= 0;
+                bar.resizeEnd = bar.movable && fullEnd <= 1440;
                 bars.add(bar);
             }
             assignLanes(bars);
@@ -162,6 +172,12 @@ public final class WeekLayout {
         public int lane;
         public int lanes;
         public boolean editable;
+        public boolean fullSegment;
+        public int fullStartMinute;
+        public int fullEndMinute;
+        public boolean movable;
+        public boolean resizeStart;
+        public boolean resizeEnd;
         public String timeLabel;
 
         public Shift getShift() {
@@ -170,10 +186,6 @@ public final class WeekLayout {
 
         public String getPerson() {
             return shift.assigneeName == null || shift.assigneeName.isEmpty() ? "—" : shift.assigneeName;
-        }
-
-        public String getKind() {
-            return shift.kind;
         }
 
         public String getTimeLabel() {
@@ -219,6 +231,30 @@ public final class WeekLayout {
 
         public boolean isEditable() {
             return editable;
+        }
+
+        public boolean isFullSegment() {
+            return fullSegment;
+        }
+
+        public int getFullStartMinute() {
+            return fullStartMinute;
+        }
+
+        public int getFullEndMinute() {
+            return fullEndMinute;
+        }
+
+        public boolean isMovable() {
+            return movable;
+        }
+
+        public boolean isResizeStart() {
+            return resizeStart;
+        }
+
+        public boolean isResizeEnd() {
+            return resizeEnd;
         }
     }
 }

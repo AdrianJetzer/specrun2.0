@@ -203,7 +203,7 @@ public class ApiServlet extends HttpServlet {
     private void createShift(HttpServletRequest req, HttpServletResponse resp)
             throws IOException, SQLException {
         ShiftInput input = readShiftInput(req);
-        Shift shift = ShiftDao.create(input.teamId, input.assigneeId, input.kind, input.start, input.end);
+        Shift shift = ShiftDao.create(input.teamId, input.assigneeId, input.start, input.end);
         User logged = SessionAuth.userFromRequest(req);
         LOG.info("shift " + shift.id + " created for " + (logged == null ? "?" : logged.email));
         Json.write(resp, 201, shiftJson(shift));
@@ -218,7 +218,7 @@ public class ApiServlet extends HttpServlet {
         }
         ShiftInput input = readShiftInput(req);
         Json.write(resp, 200,
-                shiftJson(ShiftDao.updateAllFields(id, input.teamId, input.assigneeId, input.kind,
+                shiftJson(ShiftDao.updateAllFields(id, input.teamId, input.assigneeId,
                         input.start, input.end)));
     }
 
@@ -226,7 +226,6 @@ public class ApiServlet extends HttpServlet {
         JsonObject body = Json.body(req);
         String teamKey = Json.string(body, "team");
         Long assigneeId = Json.longValue(body, "assignee");
-        String kind = Json.string(body, "kind");
         String start = Json.string(body, "start");
         String end = Json.string(body, "end");
 
@@ -236,9 +235,6 @@ public class ApiServlet extends HttpServlet {
         }
         if (assigneeId == null) {
             throw new InvalidShift("Die Person fehlt.");
-        }
-        if (!"business".equals(kind) && !"primary".equals(kind) && !"secondary".equals(kind)) {
-            throw new InvalidShift("Unbekannte Schichtart.");
         }
         if (start == null || end == null) {
             throw new InvalidShift("Start und Ende sind erforderlich.");
@@ -252,7 +248,6 @@ public class ApiServlet extends HttpServlet {
         ShiftInput input = new ShiftInput();
         input.teamId = team.id;
         input.assigneeId = assigneeId;
-        input.kind = kind;
         input.start = start;
         input.end = end;
         return input;
@@ -301,7 +296,6 @@ public class ApiServlet extends HttpServlet {
         map.put("id", shift.id);
         map.put("team", shift.teamKey);
         map.put("assignee", shift.assigneeId);
-        map.put("kind", shift.kind);
         map.put("status", shift.status);
         map.put("start", shift.start);
         map.put("end", shift.end);
@@ -339,7 +333,6 @@ public class ApiServlet extends HttpServlet {
     private static class ShiftInput {
         long teamId;
         Long assigneeId;
-        String kind;
         String start;
         String end;
     }

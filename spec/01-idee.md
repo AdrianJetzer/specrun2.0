@@ -12,13 +12,13 @@ Ein KI-Agent bekommt eine alte App und arbeitet eine Reihe von Tickets ab, eines
 
 Das Ergebnis ist eine Zeile:
 
-> Kam bis Ticket 6, davon 4 im ersten Anlauf.
+> Kam bis Ticket 5, davon 4 im ersten Anlauf.
 
 ## 1.3 Die Teile
 
 | Teil | Was es ist |
 |---|---|
-| **Shiftboard** | Eine absichtlich alte Java-8-Anwendung: ein Bereitschaftsplaner für drei Teams in drei Zeitzonen |
+| **Shiftboard** | Eine absichtlich alte Java-8-Anwendung: ein Schichtplaner für drei Teams in drei Zeitzonen |
 | **Die Kette** | Eine feste Folge von Tickets, von leicht nach schwer, dazwischen Aufräum-Tickets |
 | **Der Kandidat** | Ein KI-Agent (Harness × Modell), der die Kette abarbeitet |
 | **Der Judge** | Eine unabhängige Prüfinstanz, die nach jedem Ticket den Stand des Kandidaten neu baut und prüft |

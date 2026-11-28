@@ -13,11 +13,11 @@ import static org.junit.Assert.assertTrue;
 public class WeekLayoutTest {
     @Test
     public void putsOverlappingShiftsInTwoLanes() {
-        Shift business = shift(1, "Anna", "business", "2026-03-02 08:00", "2026-03-02 17:00");
-        Shift primary = shift(2, "Marco", "primary", "2026-03-02 09:00", "2026-03-02 10:00");
+        Shift firstShift = shift(1, "Anna", "2026-03-02 08:00", "2026-03-02 17:00");
+        Shift secondShift = shift(2, "Marco", "2026-03-02 09:00", "2026-03-02 10:00");
 
         List<WeekLayout.Day> days = WeekLayout.build(
-                LocalDate.of(2026, 3, 2), Arrays.asList(business, primary), admin());
+                LocalDate.of(2026, 3, 2), Arrays.asList(firstShift, secondShift), admin());
 
         WeekLayout.Day monday = days.get(0);
         assertEquals(2, monday.getBars().size());
@@ -34,7 +34,7 @@ public class WeekLayoutTest {
 
     @Test
     public void splitsAShiftAtMidnight() {
-        Shift night = shift(3, "Lena", "secondary", "2026-03-02 22:00", "2026-03-03 02:00");
+        Shift night = shift(3, "Lena", "2026-03-02 22:00", "2026-03-03 02:00");
 
         List<WeekLayout.Day> days = WeekLayout.build(
                 LocalDate.of(2026, 3, 2), Arrays.asList(night), admin());
@@ -49,7 +49,7 @@ public class WeekLayoutTest {
 
     @Test
     public void convertsToACommonZone() {
-        Shift zurich = shift(5, "Anna", "business", "2026-03-02 08:00", "2026-03-02 17:00");
+        Shift zurich = shift(5, "Anna", "2026-03-02 08:00", "2026-03-02 17:00");
 
         List<WeekLayout.Day> days = WeekLayout.build(
                 LocalDate.of(2026, 3, 2), Arrays.asList(zurich), admin(), ZoneId.of("UTC"));
@@ -62,7 +62,7 @@ public class WeekLayoutTest {
 
     @Test
     public void adjustsTimeInTheSpringGap() {
-        Shift gap = shift(6, "Lena", "secondary", "2026-03-29 02:30", "2026-03-29 08:00");
+        Shift gap = shift(6, "Lena", "2026-03-29 02:30", "2026-03-29 08:00");
 
         List<WeekLayout.Day> days = WeekLayout.build(
                 LocalDate.of(2026, 3, 29), Arrays.asList(gap), admin(), ZoneId.of("UTC"));
@@ -75,7 +75,7 @@ public class WeekLayoutTest {
 
     @Test
     public void ignoresShiftsOutsideTheWeek() {
-        Shift other = shift(4, "Tom", "business", "2026-03-09 08:00", "2026-03-09 17:00");
+        Shift other = shift(4, "Tom", "2026-03-09 08:00", "2026-03-09 17:00");
         List<WeekLayout.Day> days = WeekLayout.build(
                 LocalDate.of(2026, 3, 2), Arrays.asList(other), admin());
         for (WeekLayout.Day day : days) {
@@ -83,12 +83,11 @@ public class WeekLayoutTest {
         }
     }
 
-    private static Shift shift(long id, String person, String kind, String start, String end) {
+    private static Shift shift(long id, String person, String start, String end) {
         Shift shift = new Shift();
         shift.id = id;
         shift.teamKey = "zurich";
         shift.assigneeName = person;
-        shift.kind = kind;
         shift.start = start;
         shift.end = end;
         return shift;
